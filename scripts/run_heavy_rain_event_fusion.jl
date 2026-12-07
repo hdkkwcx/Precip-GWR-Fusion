@@ -9,11 +9,12 @@
 # The events are the six RQ1 selected with the same flags (`run_heavy_rain_event_evaluation.jl`); none
 # is selected again. Sources:
 # - FY4B, GPM_uncal and GSMaP, read as RQ1 reads them;
-# - ADW, FUSED_GPM and FUSED_3: out-of-fold fields of the paper's benchmark run (balanced spatial
-#   folds, so each gauge's value comes from the fold that held it out): gauge-only ADW, GPM_uncal +
-#   agreement-blend MGWR, and the OLS merge of the three products + agreement-blend MGWR.
+# - ADW and FUSED_3: out-of-fold fields of the paper's benchmark run (balanced spatial folds, so each
+#   gauge's value comes from the fold that held it out): gauge-only ADW, and the OLS merge of the three
+#   products + agreement-blend MGWR. GPM_uncal + agreement-blend MGWR is left out: one fold lacks it
+#   for two hours of 2022-06-26 and of 2023-08-26, which would shorten those events' windows.
 #
-# Each event is scored over the hours the gauges and all six sources share (`event_hours`), which
+# Each event is scored over the hours the gauges and all five sources share (`event_hours`), which
 # must be RQ1's own window, and the FY4B, GPM and GSMaP rows must reproduce RQ1's; both are checked
 # before anything is written. Writes RQ1's folder plus `_fusion`: event_metrics.csv,
 # event_metrics_summary.csv, station_event_totals.csv, provenance.csv.
@@ -26,7 +27,6 @@ const BENCHMARK_DIR = joinpath(ROOT, "output",
     "fusedanchor_fy4bw3h0_fy4bqm_fy4bqmadapt_gpmuncal", "balanced_spatial")
 const OOF_FILES = [
     "ADW" => joinpath(BENCHMARK_DIR, "merged_ols", "oof_adw.csv"),
-    "FUSED_GPM" => joinpath(BENCHMARK_DIR, "gpm_uncal", "oof_blend_agrenv_mgwr.csv"),
     "FUSED_3" => joinpath(BENCHMARK_DIR, "merged_ols", "oof_blend_agrenv_mgwr.csv"),
 ]
 const FUSION_DIR = OUTDIR * "_fusion"
