@@ -9,7 +9,7 @@ Reads finished runs only (nothing is fitted here):
 - the fusion scores on the matched sample (`run_gauge_satellite_fusion.jl --matched-products`);
 - the DEM and gauge list of `plot_study_area_map.py`, whose readers it reuses.
 
-Writes `Interim_results/brief/figures/*.png` and `Interim_results/brief/tables/*.json`.
+Writes `Interim_results/brief/figures/*.png` and `Interim_results/brief/tables/numbers.json`.
 """
 
 from __future__ import annotations
@@ -54,6 +54,10 @@ SEASONS = ["MAM", "JJA", "SON", "DJF"]
 TEMPORAL_REGIONS = ["all", "relief_lt500", "relief_500_1000"]
 # Event rain (mm), one scale for every map.
 RAIN_LEVELS = [0, 5, 10, 25, 50, 75, 100, 150, 1000]
+# The event shown as maps: the localized storm whose core falls between gauges.
+STRIP_EVENT = "2023-07-31"
+EVENT_COLORS = {"FY4B": "#2a78d6", "GPM_uncal": "#eb6834", "GSMaP": "#1baf7a", "ADW": MUTED, "FUSED_3": INK}
+EVENT_MARKERS = {"FY4B": "s", "GPM_uncal": "o", "GSMaP": "^", "ADW": "v", "FUSED_3": "D"}
 RAIN_COLORS = ["#f0efec", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 
 mpl.rcParams.update({"axes.grid": False, "legend.frameon": False})
@@ -138,10 +142,12 @@ def fig1_map(events: list[dict]) -> None:
     save(fig, "fig1_map")
 
 
-# ------------------------------------------------------------------------------------- event maps
+# ------------------------------------------------------------------------------------------ events
 
 def fig2_events(events: list[dict], totals: list[dict], metrics: list[dict]) -> None:
-    sources = ["Gauge", "FY4B", "GPM_uncal", "GSMaP", "ADW", "FUSED_3"]
+    """One event as maps (the localized storm the gauges miss), then r and RMSE of all six as dots."""
+    sources = ["FY4B", "GPM_uncal", "GSMaP", "ADW", "FUSED_3"]
+    k_shown = next(k for k, e in enumerate(events) if e["day"] == STRIP_EVENT)
     elevation, extent = read_dem(DEM)
     west, east, south, north = extent
     mid_lat = (south + north) / 2
@@ -150,66 +156,62 @@ def fig2_events(events: list[dict], totals: list[dict], metrics: list[dict]) -> 
     norm = BoundaryNorm(RAIN_LEVELS, cmap.N)
     score = {(m["event_day"], m["product"]): m for m in metrics}
 
-    fig, axes = plt.subplots(len(events), len(sources), figsize=(6.5, 7.15),
-                             gridspec_kw={"wspace": 0.04, "hspace": 0.06, "left": 0.085, "right": 0.995,
-                                          "top": 0.965, "bottom": 0.095})
-    for i, event in enumerate(events):
-        day = event["day"]
-        rows = {s: [t for t in totals if t["event_day"] == day and t["product"] == s] for s in sources[1:]}
-        for j, source in enumerate(sources):
-            ax = axes[i, j]
-            ax.imshow(relief, extent=extent, origin="upper", cmap="gray", vmin=-0.6, vmax=1.6, alpha=0.35, zorder=1)
-            points = rows["FY4B"] if source == "Gauge" else rows[source]
-            values = [num(p["obs_mm"] if source == "Gauge" else p["sat_mm"]) for p in points]
-            order = np.argsort(values)
-            ax.scatter([float(points[k]["lon"]) for k in order], [float(points[k]["lat"]) for k in order],
-                       c=[values[k] for k in order], cmap=cmap, norm=norm, s=5.5, edgecolors=MUTED,
-                       linewidths=0.2, zorder=3)
-            ax.set_xlim(west, east)
-            ax.set_ylim(south, north)
-            ax.set_aspect(1 / np.cos(np.radians(mid_lat)))
-            ax.set_xticks([])
-            ax.set_yticks([])
-            for spine in ax.spines.values():
-                spine.set_color(AXIS)
-                spine.set_linewidth(0.5)
-            if source == "Gauge":
-                note = f"max {max(values):.0f} mm"
-            else:
-                m = score[(day, source)]
-                note = f"r {num(m['r']):.2f}  RMSE {num(m['RMSE']):.0f}"
-            ax.text(0.03, 0.03, note, transform=ax.transAxes, fontsize=5, color=INK, zorder=5,
-                    bbox={"boxstyle": "square,pad=0.15", "facecolor": SURFACE, "edgecolor": "none", "alpha": 0.8})
-            if i == 0:
-                ax.set_title(LABELS[source], fontsize=6.5, pad=3)
-        axes[i, 0].set_ylabel(f"{i + 1}  {day}\n{event['event_type']}", fontsize=6, color=INK, labelpad=3)
-    bar = fig.add_axes([0.3, 0.058, 0.45, 0.011])
-    colorbar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), cax=bar, orientation="horizontal",
-                            ticks=RAIN_LEVELS[:-1])
+    fig = plt.figure(figsize=(6.5, 3.75))
+    strip = fig.add_gridspec(1, 6, left=0.01, right=0.91, top=0.9, bottom=0.6, wspace=0.05)
+    rows = {s: [t for t in totals if t["event_day"] == STRIP_EVENT and t["product"] == s] for s in sources}
+    for j, source in enumerate(["Gauge"] + sources):
+        ax = fig.add_subplot(strip[0, j])
+        ax.imshow(relief, extent=extent, origin="upper", cmap="gray", vmin=-0.6, vmax=1.6, alpha=0.35, zorder=1)
+        points = rows["FY4B"] if source == "Gauge" else rows[source]
+        values = [num(p["obs_mm"] if source == "Gauge" else p["sat_mm"]) for p in points]
+        order = np.argsort(values)
+        ax.scatter([float(points[k]["lon"]) for k in order], [float(points[k]["lat"]) for k in order],
+                   c=[values[k] for k in order], cmap=cmap, norm=norm, s=4.5, edgecolors=MUTED, linewidths=0.2,
+                   zorder=3)
+        ax.set_xlim(west, east)
+        ax.set_ylim(south, north)
+        ax.set_aspect(1 / np.cos(np.radians(mid_lat)))
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for spine in ax.spines.values():
+            spine.set_color(AXIS)
+            spine.set_linewidth(0.5)
+        note = (f"max {max(values):.0f} mm" if source == "Gauge" else
+                f"r {num(score[(STRIP_EVENT, source)]['r']):.2f}")
+        ax.text(0.03, 0.03, note, transform=ax.transAxes, fontsize=5, color=INK, zorder=5,
+                bbox={"boxstyle": "square,pad=0.15", "facecolor": SURFACE, "edgecolor": "none", "alpha": 0.8})
+        ax.set_title(LABELS[source], fontsize=6.3, pad=2)
+    fig.text(0.01, 0.975, f"a  Event {k_shown + 1}, {STRIP_EVENT} ({events[k_shown]['event_type']}): "
+             "rain over the common hours", fontsize=6.5, va="top")
+    bar = fig.add_axes([0.925, 0.62, 0.012, 0.26])
+    colorbar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), cax=bar, ticks=RAIN_LEVELS[:-1])
     colorbar.outline.set_linewidth(0.5)
-    colorbar.ax.tick_params(length=2, labelsize=5.5)
-    colorbar.set_label("Event rain over the common hours (mm)", fontsize=6, color=INK_SECONDARY)
+    colorbar.ax.tick_params(length=2, labelsize=5)
+    colorbar.set_label("mm", fontsize=5.5, color=INK_SECONDARY)
+
+    dots = fig.add_gridspec(1, 2, left=0.2, right=0.99, top=0.44, bottom=0.1, wspace=0.08)
+    y = np.arange(len(events))[::-1]
+    offsets = np.linspace(-0.26, 0.26, len(sources))
+    for j, (metric, title) in enumerate((("r", "b  Spatial r"), ("RMSE", "c  RMSE (mm)"))):
+        ax = fig.add_subplot(dots[0, j])
+        for source, dy in zip(sources, offsets):
+            values = [num(score[(e["day"], source)][metric]) for e in events]
+            ax.scatter(values, y + dy, marker=EVENT_MARKERS[source], s=13, facecolors=EVENT_COLORS[source],
+                       edgecolors=SURFACE, linewidths=0.4, zorder=3, label=LABELS[source])
+        for row in y[1::2]:
+            ax.axhspan(row - 0.5, row + 0.5, color=GRID, alpha=0.35, linewidth=0, zorder=0)
+        ax.set_ylim(-0.5, len(events) - 0.5)
+        ax.set_yticks(y, [f"{k + 1}  {e['day']}  {e['event_type']}" for k, e in enumerate(events)] if j == 0 else [])
+        tidy(ax)
+        ax.grid(axis="y", visible=False)
+        ax.grid(axis="x", color=GRID, linewidth=0.5)
+        ax.tick_params(axis="y", length=0)
+        ax.set_title(title, loc="left", fontsize=6.5, pad=3)
+        if metric == "r":
+            ax.axvline(0, color=INK_SECONDARY, linewidth=0.6, zorder=1)
+    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.06), ncol=5, fontsize=5.5, handletextpad=0.1,
+              columnspacing=0.8)
     save(fig, "fig2_events")
-
-
-def event_tables(events: list[dict], metrics: list[dict], summary: list[dict]) -> dict:
-    sources = ["FY4B", "GPM_uncal", "GSMaP", "ADW", "FUSED_3"]
-    score = {(m["event_day"], m["product"]): m for m in metrics}
-    rows = []
-    for k, event in enumerate(events, start=1):
-        row = {"id": k, "day": event["day"], "type": event["event_type"], "n_heavy": int(event["n_heavy"]),
-               "max_mm": f"{num(event['max_mm']):.0f}", "hours": score[(event["day"], "FY4B")]["hours"]}
-        for s in sources:
-            row[f"r_{s}"] = f"{num(score[(event['day'], s)]['r']):.2f}"
-            row[f"rmse_{s}"] = f"{num(score[(event['day'], s)]['RMSE']):.0f}"
-        rows.append(row)
-    mean = {"id": "", "day": "Mean", "type": "", "n_heavy": "", "max_mm": "", "hours": ""}
-    for s in sources:
-        m = next(r for r in summary if r["product"] == s and r["statistic"] == "mean_over_events")
-        mean[f"r_{s}"] = f"{num(m['r']):.2f}"
-        mean[f"rmse_{s}"] = f"{num(m['RMSE']):.1f}"
-    rows.append(mean)
-    return {"sources": sources, "labels": [LABELS[s] for s in sources], "rows": rows}
 
 
 # ---------------------------------------------------------------------------------------- temporal
@@ -222,10 +224,10 @@ def fig3_temporal(table: list[dict]) -> None:
         ("Season (wet hours)", SEASONS, [(s, "all", "all_wet") for s in SEASONS]),
         ("Relief region (wet hours)", ["All", "<500 m", "500–1000 m"], [("all", g, "all_wet") for g in TEMPORAL_REGIONS]),
     ]
-    metrics = [("RB_pct", "Relative bias (%)"), ("POD_rain", "Wet hours detected (POD)"), ("RMSE", "RMSE (mm/h)")]
-    fig, axes = plt.subplots(3, 3, figsize=(6.5, 4.9), sharey="row",
-                             gridspec_kw={"width_ratios": [5, 4, 3], "wspace": 0.08, "hspace": 0.28,
-                                          "left": 0.09, "right": 0.995, "top": 0.9, "bottom": 0.08})
+    metrics = [("RB_pct", "Relative bias (%)"), ("POD_rain", "Wet hours detected (POD)")]
+    fig, axes = plt.subplots(2, 3, figsize=(6.5, 3.3), sharey="row",
+                             gridspec_kw={"width_ratios": [5, 4, 3], "wspace": 0.08, "hspace": 0.22,
+                                          "left": 0.09, "right": 0.995, "top": 0.84, "bottom": 0.12})
     for j, (title, ticks, keys) in enumerate(panels):
         x = np.arange(len(keys))
         for i, (metric, ylabel) in enumerate(metrics):
@@ -242,18 +244,18 @@ def fig3_temporal(table: list[dict]) -> None:
                         marker=MARKERS[product], markersize=3.6, markeredgecolor=SURFACE, markeredgewidth=0.4, zorder=3)
             if metric == "RB_pct":
                 ax.axhline(0, color=INK_SECONDARY, linewidth=0.6, zorder=1)
-            ax.set_xticks(x, ticks if i == 2 else [""] * len(x))
+            ax.set_xticks(x, ticks if i == len(metrics) - 1 else [""] * len(x))
             ax.set_xlim(-0.5, len(keys) - 0.5)
             tidy(ax)
             if j == 0:
                 ax.set_ylabel(ylabel, fontsize=6.3)
-            if i == 2:
+            if i == len(metrics) - 1:
                 ax.set_xlabel(title, fontsize=6.3)
     axes[1, 0].set_ylim(0, 1)
     handles = [Line2D([], [], color=COLORS[p], marker=MARKERS[p], markersize=4, markeredgecolor=SURFACE,
                       label=LABELS[p]) for p in PRODUCTS]
     fig.legend(handles=handles, loc="upper center", ncol=3, fontsize=6.5, bbox_to_anchor=(0.5, 0.995))
-    fig.text(0.5, 0.935, "Bars: 95% interval, 7-day blocks resampled. Relief ≥1000 m (11 gauges) not shown.",
+    fig.text(0.5, 0.875, "Bars: 95% interval, 7-day blocks resampled. Relief ≥1000 m (11 gauges) not shown.",
              ha="center", fontsize=5.8, color=INK_SECONDARY)
     save(fig, "fig3_temporal")
 
@@ -320,35 +322,10 @@ def fig4_fusion(summary: list[dict], strata: list[dict]) -> None:
     save(fig, "fig4_fusion")
 
 
-def fusion_table(summary: list[dict], versus: list[dict]) -> list[dict]:
-    rows = {(r["product"], r["method"]): r for r in summary if r["scheme"] == "balanced_spatial"}
-    tests = {(r["product"], r["method"]): r for r in versus if r["stratum"] == "overall"}
-    entries = [("Gauges only", "GPM_uncal", "adw"), ("Gauges only", "GPM_uncal", "idw"),
-               ("Gauges only", "GPM_uncal", "tps"), ("Gauges only", "GPM_uncal", "gwr"),
-               ("Satellite", "GPM_uncal", "raw"), ("Satellite", "MERGED_OLS", "raw"),
-               ("Fusion", "FY4B", "blend_agrenv_mgwr"), ("Fusion", "GSMaP", "blend_agrenv_mgwr"),
-               ("Fusion", "GPM_uncal", "blend_agrenv_mgwr"), ("Fusion", "MERGED_MEAN", "blend_agrenv_mgwr"),
-               ("Fusion", "MERGED_OLS", "blend_agrenv_mgwr"), ("Fusion", "MERGED_OLS", "blend_mgwr")]
-    table = []
-    for family, product, method in entries:
-        r = rows[(product, method)]
-        gauge_only = method in ("adw", "idw", "tps", "gwr")
-        name = METHODS[method] if gauge_only else f"{LABELS[product]} · {METHODS[method]}"
-        gain = 100 * num(r["RMSE_improvement_vs_adw"])
-        test = tests.get((product, method))
-        ci = (f"[{100 * num(test['relative_ci_low']):.1f}, {100 * num(test['relative_ci_high']):.1f}]"
-              if test else "")
-        significant = test is not None and num(test["pvalue_holm_family"]) < 0.05
-        table.append({"family": family, "name": name, "RMSE": f"{num(r['RMSE']):.3f}", "r": f"{num(r['r']):.2f}",
-                      "CSI_8": f"{num(r['CSI_8.0']):.3f}", "gain": "–" if method == "adw" else f"{gain:+.1f}",
-                      "ci": ci, "sig": significant})
-    return table
-
-
 # ----------------------------------------------------------------------------------- cited numbers
 
-def cited_numbers(temporal: list[dict], summary: list[dict], strata: list[dict], anchors: list[dict],
-                  versus: list[dict]) -> dict:
+def cited_numbers(event_metrics: list[dict], event_summary: list[dict], temporal: list[dict], summary: list[dict],
+                  strata: list[dict], anchors: list[dict], versus: list[dict]) -> dict:
     t = {(r["product"], r["season"], r["region"], r["gauge_class"]): r for r in temporal
          if r["sample"] == "all_products"}
     s = {(r["product"], r["method"]): r for r in summary if r["scheme"] == "balanced_spatial"}
@@ -357,6 +334,13 @@ def cited_numbers(temporal: list[dict], summary: list[dict], strata: list[dict],
     v = {(r["product"], r["method"], r["stratum"]): r for r in versus}
     pct = lambda x: f"{100 * x:.1f}"
     n = {}
+    for source in ("FY4B", "GPM_uncal", "GSMaP", "ADW", "FUSED_3"):
+        key = LABELS[source].split(" ")[0]
+        mean = next(r for r in event_summary if r["product"] == source and r["statistic"] == "mean_over_events")
+        n[f"event_r_{key}"] = f"{num(mean['r']):.2f}"
+        n[f"event_rmse_{key}"] = f"{num(mean['RMSE']):.1f}"
+        shown = next(r for r in event_metrics if r["event_day"] == STRIP_EVENT and r["product"] == source)
+        n[f"strip_r_{key}"] = f"{num(shown['r']):.2f}"
     for p in PRODUCTS:
         key = LABELS[p]
         n[f"rb_wet_{key}"] = f"{num(t[(p, 'all', 'all', 'all_wet')]['RB_pct']):.0f}"
@@ -413,12 +397,9 @@ def main() -> None:
     fig3_temporal(temporal)
     fig4_fusion(summary, strata)
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
-    tables = {"events": event_tables(events, event_metrics, event_summary),
-              "methods": fusion_table(summary, versus),
-              "numbers": cited_numbers(temporal, summary, strata, anchors, versus)}
-    for name, content in tables.items():
-        (TABLE_DIR / f"{name}.json").write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"wrote {TABLE_DIR / name}.json")
+    numbers = cited_numbers(event_metrics, event_summary, temporal, summary, strata, anchors, versus)
+    (TABLE_DIR / "numbers.json").write_text(json.dumps(numbers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {TABLE_DIR / 'numbers.json'}")
     write_plot_provenance(FIG_DIR, ROOT, inputs=(
         DEM, STATIONS, LANDFORM, EVENT_DIR / "selected_events.csv", EVENT_FUSION_DIR / "station_event_totals.csv",
         EVENT_FUSION_DIR / "event_metrics.csv", EVENT_FUSION_DIR / "event_metrics_summary.csv",
