@@ -6,7 +6,7 @@
 #let val(key) = N.at(key).replace("-", "−")
 #let mag(key) = N.at(key).replace("-", "")
 
-#set document(title: "Satellite rainfall and gauge–satellite fusion: brief report")
+#set document(title: "Correcting satellite precipitation against rain gauges with GWR / MGWR: brief report")
 #set page(paper: "a4", margin: (x: 1.7cm, top: 1.4cm, bottom: 1.4cm), numbering: "1")
 #set text(font: "Libertinus Serif", size: 10pt)
 #set par(justify: true, leading: 0.5em, spacing: 0.6em)
@@ -16,8 +16,8 @@
 #show figure: set block(above: 0.6em, below: 0.6em)
 
 #align(center)[
-  #text(size: 14pt, weight: "bold")[Can satellites see the rain the gauges miss?] \
-  #text(size: 10pt)[FY4B, GPM and GSMaP against 237 hourly gauges, and what gauge–satellite fusion adds]
+  #text(size: 14pt, weight: "bold")[Correcting satellite precipitation against rain gauges with GWR / MGWR] \
+  #text(size: 10pt)[Brief report: FY4B, GPM and GSMaP against 237 hourly gauges, and what gauge–satellite fusion adds]
 ]
 
 #grid(columns: (1fr, 6.2cm), column-gutter: 0.5cm, align: horizon,
