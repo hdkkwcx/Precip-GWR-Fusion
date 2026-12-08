@@ -1,6 +1,6 @@
 # Mixed Geographically Weighted Regression (MGWR) in Julia
 
-[![CI](https://github.com/hdkkwcx/GGGG/actions/workflows/CI.yml/badge.svg)](https://github.com/hdkkwcx/GGGG/actions/workflows/CI.yml)
+[![CI](https://github.com/hdkkwcx/Precip-GWR-Fusion/actions/workflows/CI.yml/badge.svg)](https://github.com/hdkkwcx/Precip-GWR-Fusion/actions/workflows/CI.yml)
 
 > Translated from R package GWmodel
 
