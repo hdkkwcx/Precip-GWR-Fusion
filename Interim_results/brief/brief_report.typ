@@ -39,8 +39,8 @@
 = 1  Spatial: six heavy-rain days (more than three gauges above 50 mm)
 
 #figure(image("figures/fig2_events.png", width: 100%),
-  caption: [(a) The localized storm of 2023-07-31. (b, c) All six events. ADW and Fusion are estimated with each
-  gauge held out; Fusion = OLS merge of the three products + agreement blend MGWR.])
+  caption: [(a) The localized storm of 2023-07-31: event rain at each gauge, and _r_ of each field against the gauges.
+  (b, c) All six events and their mean. Fusion = OLS merge of the three products + agreement blend MGWR.])
 
 - GPM and GSMaP place the rain about equally well (mean _r_ #val("event_r_GPM") and #val("event_r_GSMaP"));
   FY4B is weaker (#val("event_r_FY4B")) and loses the pattern on event 4.

@@ -23,8 +23,9 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import BoundaryNorm, LightSource, ListedColormap, Normalize
+from matplotlib.colors import LightSource, Normalize
 from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 
 from plot_provenance import write_plot_provenance
 from plot_study_area_map import (AXIS, DEM, ELEVATION, INK, INK_SECONDARY, LANDFORM, MUTED, REGION_LABELS,
@@ -52,13 +53,16 @@ CLASSES = ["light", "moderate", "heavy", "rainstorm", "severe_rainstorm"]
 CLASS_LABELS = ["0.1–2", "2–4", "4–8", "8–20", "≥20"]
 SEASONS = ["MAM", "JJA", "SON", "DJF"]
 TEMPORAL_REGIONS = ["all", "relief_lt500", "relief_500_1000"]
-# Event rain (mm), one scale for every map.
-RAIN_LEVELS = [0, 5, 10, 25, 50, 75, 100, 150, 1000]
+# Event rain (mm), one scale for every map: a light-grey point below 5 mm, then blue dots that grow with the rain.
+RAIN_LEVELS = [0, 5, 10, 25, 50, 100, np.inf]
+RAIN_COLORS = ["#d6d5cf", "#84b9f3", "#519ced", "#257de0", "#1757ac", "#0e3d7e"]
+RAIN_SIZES = [2.5, 8, 13, 19, 27, 38]
+RAIN_CLASS_LABELS = ["<5", "5–10", "10–25", "25–50", "50–100", "≥100"]
 # The event shown as maps: the localized storm whose core falls between gauges.
 STRIP_EVENT = "2023-07-31"
-EVENT_COLORS = {"FY4B": "#2a78d6", "GPM_uncal": "#eb6834", "GSMaP": "#1baf7a", "ADW": MUTED, "FUSED_3": INK}
-EVENT_MARKERS = {"FY4B": "s", "GPM_uncal": "o", "GSMaP": "^", "ADW": "v", "FUSED_3": "D"}
-RAIN_COLORS = ["#f0efec", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
+# Score grid of the six events: darker = better on one violet ramp (no product's colour, not the rain's blue).
+SCORE_CMAP = mpl.colors.LinearSegmentedColormap.from_list("score", ["#f1eefb", "#b9acf0", "#6a4ce2", "#2f1d86"])
+SCORE_RANGE = {"r": (0.0, 0.9), "RMSE": (45.0, 10.0)}  # (worst, best): the shade saturates outside
 
 mpl.rcParams.update({"axes.grid": False, "legend.frameon": False})
 
@@ -144,73 +148,93 @@ def fig1_map(events: list[dict]) -> None:
 
 # ------------------------------------------------------------------------------------------ events
 
-def fig2_events(events: list[dict], totals: list[dict], metrics: list[dict]) -> None:
-    """One event as maps (the localized storm the gauges miss), then r and RMSE of all six as dots."""
+def fig2_events(events: list[dict], totals: list[dict], metrics: list[dict], summary: list[dict]) -> None:
+    """One event as maps (the localized storm the gauges miss), then r and RMSE of all six as a score grid."""
     sources = ["FY4B", "GPM_uncal", "GSMaP", "ADW", "FUSED_3"]
     k_shown = next(k for k, e in enumerate(events) if e["day"] == STRIP_EVENT)
-    elevation, extent = read_dem(DEM)
-    west, east, south, north = extent
-    mid_lat = (south + north) / 2
-    relief = LightSource(azdeg=315, altdeg=45).hillshade(np.nan_to_num(elevation, nan=0.0), vert_exag=0.02)
-    cmap = ListedColormap(RAIN_COLORS)
-    norm = BoundaryNorm(RAIN_LEVELS, cmap.N)
     score = {(m["event_day"], m["product"]): m for m in metrics}
-
-    fig = plt.figure(figsize=(6.5, 3.75))
-    strip = fig.add_gridspec(1, 6, left=0.01, right=0.91, top=0.9, bottom=0.6, wspace=0.05)
     rows = {s: [t for t in totals if t["event_day"] == STRIP_EVENT and t["product"] == s] for s in sources}
+    lon = np.array([float(p["lon"]) for p in rows["FY4B"]])
+    lat = np.array([float(p["lat"]) for p in rows["FY4B"]])
+    west, east, south, north = lon.min() - 0.06, lon.max() + 0.06, lat.min() - 0.06, lat.max() + 0.06
+    aspect = 1 / np.cos(np.radians((south + north) / 2))
+
+    short = {"Gauge": "Gauge", "FY4B": "FY4B", "GPM_uncal": "GPM", "GSMaP": "GSMaP", "ADW": "ADW", "FUSED_3": "Fusion"}
+    map_w, gap, title_h, row_gap = 1.17, 0.1, 0.19, 0.03
+    map_h = map_w * aspect * (north - south) / (east - west)
+    cell_w, cell_h, label_w, header_h, foot_h = 0.46, 0.175, 1.55, 0.37, 0.22
+    n_rows = len(events) + 1.3  # the mean row sits a little apart
+    width = 6.5
+    height = 0.27 + 2 * (title_h + map_h) + row_gap + header_h + n_rows * cell_h + foot_h
+    fig = plt.figure(figsize=(width, height))
+    box = lambda x, y, w, h: fig.add_axes([x / width, y / height, w / width, h / height])
+    fig.text(0.02 / width, 1 - 0.04 / height, f"a  Event {k_shown + 1}, {STRIP_EVENT} ({events[k_shown]['event_type']}): "
+             "rain over the common hours", fontsize=8, va="top", fontweight="bold")
+    x0, top = 0.9, height - 0.27
     for j, source in enumerate(["Gauge"] + sources):
-        ax = fig.add_subplot(strip[0, j])
-        ax.imshow(relief, extent=extent, origin="upper", cmap="gray", vmin=-0.6, vmax=1.6, alpha=0.35, zorder=1)
+        row, col = divmod(j, 3)
+        ax = box(x0 + col * (map_w + gap), top - title_h - map_h - row * (map_h + title_h + row_gap), map_w, map_h)
         points = rows["FY4B"] if source == "Gauge" else rows[source]
-        values = [num(p["obs_mm"] if source == "Gauge" else p["sat_mm"]) for p in points]
+        values = np.array([num(p["obs_mm"] if source == "Gauge" else p["sat_mm"]) for p in points])
+        level = np.digitize(values, RAIN_LEVELS[1:-1])
         order = np.argsort(values)
-        ax.scatter([float(points[k]["lon"]) for k in order], [float(points[k]["lat"]) for k in order],
-                   c=[values[k] for k in order], cmap=cmap, norm=norm, s=4.5, edgecolors=MUTED, linewidths=0.2,
-                   zorder=3)
+        ax.scatter(lon[order], lat[order], s=np.take(RAIN_SIZES, level[order]), c=np.take(RAIN_COLORS, level[order]),
+                   edgecolors=SURFACE, linewidths=0.3, zorder=3)
         ax.set_xlim(west, east)
         ax.set_ylim(south, north)
-        ax.set_aspect(1 / np.cos(np.radians(mid_lat)))
+        ax.set_aspect(aspect)
         ax.set_xticks([])
         ax.set_yticks([])
         for spine in ax.spines.values():
             spine.set_color(AXIS)
-            spine.set_linewidth(0.5)
-        note = (f"max {max(values):.0f} mm" if source == "Gauge" else
-                f"r {num(score[(STRIP_EVENT, source)]['r']):.2f}")
-        ax.text(0.03, 0.03, note, transform=ax.transAxes, fontsize=5, color=INK, zorder=5,
-                bbox={"boxstyle": "square,pad=0.15", "facecolor": SURFACE, "edgecolor": "none", "alpha": 0.8})
-        ax.set_title(LABELS[source], fontsize=6.3, pad=2)
-    fig.text(0.01, 0.975, f"a  Event {k_shown + 1}, {STRIP_EVENT} ({events[k_shown]['event_type']}): "
-             "rain over the common hours", fontsize=6.5, va="top")
-    bar = fig.add_axes([0.925, 0.62, 0.012, 0.26])
-    colorbar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), cax=bar, ticks=RAIN_LEVELS[:-1])
-    colorbar.outline.set_linewidth(0.5)
-    colorbar.ax.tick_params(length=2, labelsize=5)
-    colorbar.set_label("mm", fontsize=5.5, color=INK_SECONDARY)
+            spine.set_linewidth(0.6)
+        note = f"max {values.max():.0f} mm" if source == "Gauge" else f"r {num(score[(STRIP_EVENT, source)]['r']):.2f}"
+        ax.set_title(short[source], loc="left", fontsize=7.5, pad=2.5)
+        ax.set_title(note.replace("-", "−"), loc="right", fontsize=7.5, pad=2.5, color=INK_SECONDARY)
+    handles = [Line2D([], [], linestyle="none", marker="o", markersize=np.sqrt(size), markerfacecolor=color,
+                      markeredgecolor=SURFACE, markeredgewidth=0.3, label=label)
+               for size, color, label in zip(RAIN_SIZES, RAIN_COLORS, RAIN_CLASS_LABELS)]
+    fig.legend(handles=handles, title="Event rain (mm)", title_fontsize=7.5, fontsize=7.5, labelspacing=0.8,
+               alignment="left", loc="center left",
+               bbox_to_anchor=((x0 + 3 * map_w + 2 * gap + 0.25) / width, (top - title_h - map_h) / height))
 
-    dots = fig.add_gridspec(1, 2, left=0.2, right=0.99, top=0.44, bottom=0.1, wspace=0.08)
-    y = np.arange(len(events))[::-1]
-    offsets = np.linspace(-0.26, 0.26, len(sources))
+    mean = {r["product"]: r for r in summary if r["statistic"] == "mean_over_events"}
+    grid_top = top - 2 * (title_h + map_h) - row_gap - header_h
+    ys = np.array([k + (0.3 if k == len(events) else 0) for k in range(len(events) + 1)])
     for j, (metric, title) in enumerate((("r", "b  Spatial r"), ("RMSE", "c  RMSE (mm)"))):
-        ax = fig.add_subplot(dots[0, j])
-        for source, dy in zip(sources, offsets):
-            values = [num(score[(e["day"], source)][metric]) for e in events]
-            ax.scatter(values, y + dy, marker=EVENT_MARKERS[source], s=13, facecolors=EVENT_COLORS[source],
-                       edgecolors=SURFACE, linewidths=0.4, zorder=3, label=LABELS[source])
-        for row in y[1::2]:
-            ax.axhspan(row - 0.5, row + 0.5, color=GRID, alpha=0.35, linewidth=0, zorder=0)
-        ax.set_ylim(-0.5, len(events) - 0.5)
-        ax.set_yticks(y, [f"{k + 1}  {e['day']}  {e['event_type']}" for k, e in enumerate(events)] if j == 0 else [])
-        tidy(ax)
-        ax.grid(axis="y", visible=False)
-        ax.grid(axis="x", color=GRID, linewidth=0.5)
-        ax.tick_params(axis="y", length=0)
-        ax.set_title(title, loc="left", fontsize=6.5, pad=3)
-        if metric == "r":
-            ax.axvline(0, color=INK_SECONDARY, linewidth=0.6, zorder=1)
-    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 1.06), ncol=5, fontsize=5.5, handletextpad=0.1,
-              columnspacing=0.8)
+        table = np.array([[num(score[(e["day"], s)][metric]) for s in sources] for e in events]
+                         + [[num(mean[s][metric]) for s in sources]])
+        worst, best = SCORE_RANGE[metric]
+        good = np.clip((table - worst) / (best - worst), 0, 1)
+        x_left = label_w + j * (len(sources) * cell_w + 0.3)
+        ax = box(x_left, grid_top - n_rows * cell_h, len(sources) * cell_w, n_rows * cell_h)
+        for i, y in enumerate(ys):
+            pick = np.argmax(table[i]) if metric == "r" else np.argmin(table[i])
+            for k in range(len(sources)):
+                ax.add_patch(Rectangle((k, y), 1, 1, facecolor=SCORE_CMAP(good[i, k]), edgecolor=SURFACE, linewidth=1.5))
+                text = f"{table[i, k]:.2f}" if metric == "r" else f"{table[i, k]:.1f}"
+                ax.text(k + 0.5, y + 0.53, text.replace("-", "−"), ha="center", va="center", fontsize=7.5,
+                        color=SURFACE if good[i, k] > 0.55 else INK, fontweight="bold" if k == pick else "normal")
+        ax.set_xlim(0, len(sources))
+        ax.set_ylim(n_rows, 0)
+        ax.xaxis.tick_top()
+        ax.set_xticks(np.arange(len(sources)) + 0.5, [short[s] for s in sources], fontsize=7.5)
+        ax.set_yticks([])
+        ax.tick_params(length=0, pad=2, colors=INK, labelcolor=INK)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        ax.text(0, -1.0, title, fontsize=8, fontweight="bold", va="bottom")
+        if j == 0:  # event labels in three left-aligned columns: number, day, type
+            to_data = lambda inches: -inches / cell_w
+            for i, y in enumerate(ys):
+                cells = ([f"{i + 1}", events[i]["day"], events[i]["event_type"]] if i < len(events)
+                         else ["", "Mean of 6", ""])
+                for x, text in zip((1.5, 1.38, 0.72), cells):
+                    ax.text(to_data(x), y + 0.53, text, ha="left", va="center", fontsize=7.5, color=INK,
+                            fontweight="bold" if i == len(events) else "normal", clip_on=False)
+    fig.text(0.5, 0.06 / height, "Darker = better; bold = best of the row. ADW and Fusion: each gauge held out. "
+             "Shading stops at r 0 and 0.9, and at RMSE 45 and 10 mm.", ha="center", va="bottom", fontsize=6.8,
+             color=INK_SECONDARY)
     save(fig, "fig2_events")
 
 
@@ -393,7 +417,7 @@ def main() -> None:
     versus = read_csv(FUSION_DIR / "fusion_vs_gauge_only.csv")
 
     fig1_map(events)
-    fig2_events(events, totals, event_metrics)
+    fig2_events(events, totals, event_metrics, event_summary)
     fig3_temporal(temporal)
     fig4_fusion(summary, strata)
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
