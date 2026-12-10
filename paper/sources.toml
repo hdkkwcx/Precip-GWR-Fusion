@@ -848,7 +848,9 @@ kind = "analysis"
 # opt-in --fy4b-twostage, which this step does not use, was added; benchmark_config's defaults
 # changed, which no call here relies on; provenance gained thread and CPU rows. No random draw uses
 # the global RNG, so no reordering moves one. None of it moves this step's result.
-reviewed = "d454e9d7d65c9b30fa1defe9dbf412f5b959d97d"
+# Reviewed again at f4af78d: benchmark_config no longer creates the output folder; the run
+# still creates it as its first step, before anything is written, so no file changes.
+reviewed = "f4af78d9094d1888e730f151362213974bca7d5c"
 command = ["julia", "-t", "4", "--project=.", "scripts/run_interpolation_benchmark.jl", "full",
            "--nested-covariates", "--satellite-wet-blend", "--blend-axis", "agreement_envelope",
            "--fused-anchor", "--with-fy4b", "--fy4b-file", "output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv",
@@ -905,7 +907,9 @@ kind = "analysis"
 # order; the opt-in --fy4b-twostage, which this step does not use, was added; benchmark_config's
 # defaults changed, which no call here relies on; provenance gained thread and CPU rows. No random
 # draw uses the global RNG, so no reordering moves one. None of it moves this step's result.
-reviewed = "d454e9d7d65c9b30fa1defe9dbf412f5b959d97d"
+# Reviewed again at f4af78d: benchmark_config no longer creates the output folder; the run
+# still creates it as its first step, before anything is written, so no file changes.
+reviewed = "f4af78d9094d1888e730f151362213974bca7d5c"
 command = ["julia", "-t", "4", "--project=.", "scripts/run_interpolation_benchmark.jl", "full",
            "--nested-covariates", "--satellite-wet-blend", "--blend-axis", "agreement_envelope",
            "--fused-anchor", "--with-fy4b", "--fy4b-file", "output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv",

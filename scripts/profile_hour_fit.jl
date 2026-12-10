@@ -47,6 +47,7 @@ end
 function build_probe_context(cfg)
     station_meta = load_station_meta(cfg.mger.station_meta_path;
         station_id_col=cfg.mger.station_id_col, lon_col=cfg.mger.lon_col, lat_col=cfg.mger.lat_col)
+    mkpath(cfg.mger.outdir)  # the loader writes global_common_time_qc.csv there
     products, ids, product_data = load_global_common_product_data(cfg.mger)
     lonlat = build_X_lonlat(station_meta, ids)
     joint_inputs = load_joint_benchmark_inputs(

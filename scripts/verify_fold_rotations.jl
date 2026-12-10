@@ -71,6 +71,7 @@ function verify()
     k = cfg.k
     # The benchmark folds the stations common to every product, so the fold geometry has to be
     # measured on that same set rather than on everything in the station table.
+    mkpath(cfg.mger.outdir)  # the loader writes global_common_time_qc.csv there
     _, ids, _ = load_global_common_product_data(cfg.mger)
     station_meta = load_station_meta(cfg.mger.station_meta_path;
         station_id_col=cfg.mger.station_id_col, lon_col=cfg.mger.lon_col,
