@@ -140,7 +140,8 @@ function benchmark_config(
             (gpm_uncal ? "_gpmuncal" : "") *
             (repeats > 1 ? "_repeats$(repeats)" : ""),
     )
-    mkpath(outdir)
+    # Not created here: `run_interpolation_benchmark` makes it when a run starts, so building a
+    # config leaves no empty folder behind. Scripts that load data with this config create it first.
     # One adaptive grid for the whole GWR family - direct `gwr`, `hurdle_gwr`, residual `gwr`,
     # `mixed_gwr` and `mgwr` all search it, so a comparison between them is at equal search
     # budget. It used to be two: `mger.bw_adaptive` topped out at 120 while the joint models'

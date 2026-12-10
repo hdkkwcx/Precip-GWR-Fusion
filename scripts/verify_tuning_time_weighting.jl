@@ -105,6 +105,7 @@ end
 function verify(; products=nothing, folds=nothing)
     cfg = benchmark_config(:full; local_grid=true, gpm_uncal=false, fy4b=true)
     grid = candidate_grid(cfg.mger)
+    mkpath(cfg.mger.outdir)  # the loader writes global_common_time_qc.csv there
     all_products, ids, product_data = load_global_common_product_data(cfg.mger)
     station_meta = load_station_meta(cfg.mger.station_meta_path;
         station_id_col=cfg.mger.station_id_col, lon_col=cfg.mger.lon_col,
@@ -224,6 +225,7 @@ const JOINT_CELLS = [
 
 function verify_joint(cells=JOINT_CELLS)
     cfg = benchmark_config(:full; local_grid=true, nested_covariates=true, gpm_uncal=false, fy4b=true)
+    mkpath(cfg.mger.outdir)  # the loader writes global_common_time_qc.csv there
     products, ids, product_data = load_global_common_product_data(cfg.mger)
     station_meta = load_station_meta(cfg.mger.station_meta_path;
         station_id_col=cfg.mger.station_id_col, lon_col=cfg.mger.lon_col,
@@ -336,6 +338,7 @@ function verify_geometry(cells=JOINT_CELLS)
     cached = CSV.read(cached_path, DataFrame)
 
     cfg = benchmark_config(:full; local_grid=true, nested_covariates=true, gpm_uncal=false, fy4b=true)
+    mkpath(cfg.mger.outdir)  # the loader writes global_common_time_qc.csv there
     products, ids, product_data = load_global_common_product_data(cfg.mger)
     station_meta = load_station_meta(cfg.mger.station_meta_path;
         station_id_col=cfg.mger.station_id_col, lon_col=cfg.mger.lon_col,
