@@ -1,4 +1,5 @@
 using Test
+using LinearAlgebra: BLAS
 
 include(joinpath(@__DIR__, "..", "src", "load_modules.jl"))
 load_standalone_modules("RunProvenance")
@@ -18,6 +19,11 @@ const RP = Main.RunProvenance
     @test value("git_dirty") == "unavailable"
     @test value("julia_version") == string(VERSION)
     @test value("command") == RP.process_command(root)
+    # The thread counts and CPU: the BLAS thread count moves `tps` in the last digits.
+    @test value("julia_threads") == string(Threads.nthreads())
+    @test value("blas_threads") == string(BLAS.get_num_threads())
+    @test value("cpu_threads") == string(Sys.CPU_THREADS)
+    @test !isempty(value("cpu"))
     # A repeated input is hashed once, under its path relative to `root`.
     @test value("input_sha256:data/gauges.csv") == RP.file_sha256(input)
     @test count(r -> startswith(r.key, "input_sha256:"), rows) == 2

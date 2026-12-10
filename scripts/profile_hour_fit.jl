@@ -71,7 +71,7 @@ end
 
 function main(args=ARGS)
     mode = isempty(args) ? :smoke : Symbol(lowercase(args[1]))
-    cfg = benchmark_config(mode; nested_covariates=true)
+    cfg = benchmark_config(mode; nested_covariates=true, gpm_uncal=false, fy4b=true)
     (; context, data, train_idx) = build_probe_context(cfg)
 
     residuals = data.Y_obs[train_idx, :] .- data.Y_sat[train_idx, :]

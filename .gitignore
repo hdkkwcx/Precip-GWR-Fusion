@@ -1,5 +1,5 @@
 *.pdf
-docs
+/docs/
 # *.png
 *.nc
 data/raw/copernicus_glo30/

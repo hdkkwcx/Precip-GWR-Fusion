@@ -33,8 +33,8 @@ function benchmark_config(
     mgwr_grouping::Symbol=:intercept_only, residual_shrinkage::Bool=true,
     unsupported_local_target::Symbol=:missing, satellite_wet_blend::Bool=false,
     blend_axes::Vector{Symbol}=[:constant], fused_anchor::Bool=false,
-    fused_anchor_lagnbr::Bool=false, stacked_blend::Bool=false, gpm_uncal::Bool=false,
-    fy4b::Bool=true, fy4b_file::Union{Nothing,String}=nothing, fy4b_qm::Bool=false,
+    fused_anchor_lagnbr::Bool=false, stacked_blend::Bool=false, gpm_uncal::Bool=true,
+    fy4b::Bool=false, fy4b_file::Union{Nothing,String}=nothing, fy4b_qm::Bool=false,
     fy4b_qm_adaptive::Bool=false, fy4b_qm_fusion::Bool=false, fy4b_out_of_fusion::Bool=false,
     fy4b_qm_rh_gate::Bool=false, fy4b_qm_crossed::Bool=false, fy4b_confirm_fusion::Bool=false,
     fy4b_twostage::Bool=false,
@@ -484,16 +484,16 @@ function main(args=ARGS)
     # GPM defaults to uncalibrated IMERG (`GPM_uncal`): calibrated IMERG Final is monthly-adjusted
     # to GPCC gauges and GSMaP operational is not, so scoring the calibrated one gave GPM a gauge
     # head start. --gpm-cal scores calibrated IMERG as `GPM`; --gpm-uncal is kept, now a no-op.
-    # `benchmark_config`'s keyword still defaults to calibrated, so the verify scripts keep
-    # reproducing the baselines they were written against.
+    # `benchmark_config`'s keyword defaults the same way; the verify scripts that reproduce the
+    # calibrated baselines they were written against pass `gpm_uncal=false` explicitly.
     "--gpm-cal" in args && "--gpm-uncal" in args &&
         throw(ArgumentError("--gpm-cal and --gpm-uncal are mutually exclusive"))
     gpm_uncal = !("--gpm-cal" in args)
     # FY4B is left out by default (output suffix `_nofy4b`): the paper studies GPM and GSMaP only,
     # and with FY4B loaded it still entered the merges and the agreement-envelope bands, and its
     # strict-completeness QC cut the common grid to 13471 mostly warm-season hours. --with-fy4b
-    # restores it. `benchmark_config`'s keyword still defaults to keeping FY4B, for the verify
-    # scripts.
+    # restores it. `benchmark_config`'s keyword defaults the same way; the verify scripts written
+    # against the FY4B baselines pass `fy4b=true` explicitly.
     fy4b = "--with-fy4b" in args
     # A FY4B series rebuilt by `prepare_fy4b_rebuild.jl` (e.g.
     # output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv) instead of the shipped one; suffix from its

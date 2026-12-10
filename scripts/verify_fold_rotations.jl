@@ -67,7 +67,7 @@ end
 
 function verify()
     mkpath(OUTDIR)
-    cfg = benchmark_config(:full)
+    cfg = benchmark_config(:full; gpm_uncal=false, fy4b=true)
     k = cfg.k
     # The benchmark folds the stations common to every product, so the fold geometry has to be
     # measured on that same set rather than on everything in the station table.

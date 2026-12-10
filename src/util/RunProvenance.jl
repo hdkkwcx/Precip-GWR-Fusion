@@ -5,7 +5,8 @@ A run directory under `output/` is only citable if it can say what made it. `git
 the code only when `git_dirty` is false, the command line picks what that code does, and `data/`
 is outside git so the commit does not fix the inputs. These rows record the git state at the start
 (and again at the end, `git_dirty_at_end`), the command, the Julia version, the SHA-256 of the
-manifest (copied beside the outputs), and the SHA-256 of every input file.
+manifest (copied beside the outputs), the thread counts and CPU, and the SHA-256 of every input
+file. The BLAS thread count is recorded because threaded LU moves `tps` in the last digits.
 
 Plumbing with no opinion about precipitation, shared by the benchmark and the scripts behind the
 paper, like `TableIO`. Rows are NamedTuples, so callers write them with `CSV.write` or append
@@ -14,6 +15,7 @@ them to a DataFrame without this module needing DataFrames.
 module RunProvenance
 
 using SHA: sha256
+using LinearAlgebra: BLAS
 
 export start_provenance, finish_provenance!, git_provenance, process_command
 
@@ -58,9 +60,10 @@ end
 
 """
 The rows a run records before it does any work: `git_provenance(root)`, `julia_version`,
-`manifest_sha256`, `command` (by default `process_command(root)`), and one `input_sha256:<path>`
-row per file in `inputs`, the path relative to `root` when it lies under it. The active
-environment's `Manifest.toml` is copied into `outdir`.
+`manifest_sha256`, `command` (by default `process_command(root)`), `julia_threads`,
+`blas_threads`, `cpu` and `cpu_threads`, and one `input_sha256:<path>` row per file in `inputs`,
+the path relative to `root` when it lies under it. The active environment's `Manifest.toml` is
+copied into `outdir`.
 
 Read at the start because the code that runs is the code checked out now: read at the end, a run
 launched on uncommitted edits that were committed while it ran recorded itself as clean. A dirty
@@ -84,6 +87,10 @@ function start_provenance(root::AbstractString, outdir::AbstractString; inputs=S
     end
     push!(rows, row("manifest_sha256", manifest_sha))
     push!(rows, row("command", command))
+    push!(rows, row("julia_threads", string(Threads.nthreads())))
+    push!(rows, row("blas_threads", string(BLAS.get_num_threads())))
+    push!(rows, row("cpu", strip(Sys.cpu_info()[1].model)))
+    push!(rows, row("cpu_threads", string(Sys.CPU_THREADS)))
     root_prefix = rstrip(normpath(root), '/') * "/"
     for path in unique(normpath.(inputs))
         name = startswith(path, root_prefix) ? path[length(root_prefix)+1:end] : path

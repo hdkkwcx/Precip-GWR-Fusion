@@ -66,7 +66,9 @@ CI (`.github/workflows/CI.yml`) runs only when started by hand: `gh workflow run
 - **Never call `BLAS.set_num_threads`.** `tps` factorizes a dense (n+3)×(n+3) system, and threaded
   LU changes its RMSE in the last digits, which propagates into `metrics_pooled.csv`,
   `paired_comparisons.csv` and `claim_assessment.csv`. The BLAS thread count is part of what makes
-  published numbers reproducible.
+  published numbers reproducible. Its default follows Julia's `Sys.CPU_THREADS` (on this Mac, the 2
+  performance cores), so it differs between machines: runs record `julia_threads`, `blas_threads`,
+  `cpu` and `cpu_threads` in their provenance, so two runs can be checked against each other.
 - If `ci_high` in `paired_comparisons.csv` moves only in its last digit or two, and nothing else
   changes, that is benign floating-point non-associativity, not a regression. See the comment on
   `_daily_bootstrap_delta` in `src/benchmark/InterpolationBenchmarkBootstrap.jl`.
@@ -111,8 +113,8 @@ Adding a file: a reusable GWR primitive (anything two modules would otherwise ea
 `core/`, plus an `include` line in `src/MixedGWR.jl`. Anything else becomes a standalone module in
 the matching directory, and the loader finds it by name with no registration.
 
-Do not create `src/data/` or `src/docs/`. `.gitignore` has bare `data/` and `docs` patterns that
-match at any depth, so files there would be silently untracked.
+Do not create `src/data/`. `.gitignore`'s bare `data/` pattern matches at any depth, so files there
+would be silently untracked. (`docs` is ignored only at the top level, as `/docs/`.)
 
 ### Loading `src/` from a script or test
 
@@ -143,8 +145,8 @@ using Main.BenchmarkDiagnostics
   `InterpolationBenchmarkFold.jl`), so runs are only directly comparable on the same product list.
 - By default the CLI scores uncalibrated IMERG (`GPM_uncal`, suffix `_gpmuncal`; `--gpm-cal` for
   calibrated `GPM`) and leaves FY4B out (suffix `_nofy4b`; `--with-fy4b` restores it).
-  `benchmark_config`'s keywords default the other way (`gpm_uncal=false`, `fy4b=true`), so the
-  verify scripts reproduce the calibrated baselines.
+  `benchmark_config`'s keywords default the same way; the verify scripts that reproduce the
+  calibrated, FY4B baselines pass `gpm_uncal=false, fy4b=true` explicitly.
 - The paper's `benchmark` step runs `--with-fy4b --fy4b-file
   output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --fy4b-qm --fy4b-qm-adaptive`.
 - `hurdle_gwr` (`InterpolationBenchmarkHurdle.jl`) is deliberately disabled and absent from
