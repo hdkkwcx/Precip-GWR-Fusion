@@ -64,3 +64,8 @@ cannot move the result, record that review as the step's `reviewed` commit in `s
 1. <https://github.com/GWmodel-Lab/GWmodel>
 
 2. <https://github.com/rpkgs/GWmodel>
+
+## License
+
+MIT, see [LICENSE](LICENSE). The `reference_code/` submodule is a separate repository and is not
+covered by it.
