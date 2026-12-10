@@ -66,7 +66,9 @@ CI (`.github/workflows/CI.yml`) runs only when started by hand: `gh workflow run
 - **Never call `BLAS.set_num_threads`.** `tps` factorizes a dense (n+3)×(n+3) system, and threaded
   LU changes its RMSE in the last digits, which propagates into `metrics_pooled.csv`,
   `paired_comparisons.csv` and `claim_assessment.csv`. The BLAS thread count is part of what makes
-  published numbers reproducible.
+  published numbers reproducible. Its default follows Julia's `Sys.CPU_THREADS` (on this Mac, the 2
+  performance cores), so it differs between machines: runs record `julia_threads`, `blas_threads`,
+  `cpu` and `cpu_threads` in their provenance, so two runs can be checked against each other.
 - If `ci_high` in `paired_comparisons.csv` moves only in its last digit or two, and nothing else
   changes, that is benign floating-point non-associativity, not a regression. See the comment on
   `_daily_bootstrap_delta` in `src/benchmark/InterpolationBenchmarkBootstrap.jl`.
