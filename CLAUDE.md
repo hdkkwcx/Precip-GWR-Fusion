@@ -143,8 +143,8 @@ using Main.BenchmarkDiagnostics
   `InterpolationBenchmarkFold.jl`), so runs are only directly comparable on the same product list.
 - By default the CLI scores uncalibrated IMERG (`GPM_uncal`, suffix `_gpmuncal`; `--gpm-cal` for
   calibrated `GPM`) and leaves FY4B out (suffix `_nofy4b`; `--with-fy4b` restores it).
-  `benchmark_config`'s keywords default the other way (`gpm_uncal=false`, `fy4b=true`), so the
-  verify scripts reproduce the calibrated baselines.
+  `benchmark_config`'s keywords default the same way; the verify scripts that reproduce the
+  calibrated, FY4B baselines pass `gpm_uncal=false, fy4b=true` explicitly.
 - The paper's `benchmark` step runs `--with-fy4b --fy4b-file
   output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --fy4b-qm --fy4b-qm-adaptive`.
 - `hurdle_gwr` (`InterpolationBenchmarkHurdle.jl`) is deliberately disabled and absent from

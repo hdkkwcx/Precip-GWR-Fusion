@@ -68,12 +68,12 @@ and `scripts/plot_fy4b_methods.py` the page of formulas, each checked by
   judges it against the paper run by the last FY4B try's stricter rule. Every FY4B try is listed in
   `Projects_Pending_Handover/fy4b_tries.md`.
 - By default the CLI scores uncalibrated IMERG (`GPM_uncal`, output suffix `_gpmuncal`).
-  `--gpm-cal` scores calibrated `GPM` instead. `benchmark_config`'s `gpm_uncal` keyword still
-  defaults to `false`, so the verify scripts reproduce the calibrated baselines.
+  `--gpm-cal` scores calibrated `GPM` instead. `benchmark_config`'s `gpm_uncal` keyword defaults
+  to `true` as well; the verify scripts pass `gpm_uncal=false` to reproduce the calibrated baselines.
 - By default the CLI also leaves FY4B out (output suffix `_nofy4b`, before `_gpmuncal`). That
   removes it from the merges and the agreement-envelope bands, and widens the common grid from
   FY4B's 13,471 hours to all 26,304 hours of 2022–2024. `--with-fy4b` restores it.
-  `benchmark_config`'s `fy4b` keyword still defaults to `true`, for the verify scripts.
+  `benchmark_config`'s `fy4b` keyword defaults to `false` as well; the verify scripts pass `fy4b=true`.
 - The paper's main comparison has three products on one matched sample: its `benchmark` step runs
   `--with-fy4b --fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --fy4b-qm --fy4b-qm-adaptive`
   (plain FY4B in the merges and bands, FY4B_QM appended last). The run still scores each product on
