@@ -111,8 +111,8 @@ Adding a file: a reusable GWR primitive (anything two modules would otherwise ea
 `core/`, plus an `include` line in `src/MixedGWR.jl`. Anything else becomes a standalone module in
 the matching directory, and the loader finds it by name with no registration.
 
-Do not create `src/data/` or `src/docs/`. `.gitignore` has bare `data/` and `docs` patterns that
-match at any depth, so files there would be silently untracked.
+Do not create `src/data/`. `.gitignore`'s bare `data/` pattern matches at any depth, so files there
+would be silently untracked. (`docs` is ignored only at the top level, as `/docs/`.)
 
 ### Loading `src/` from a script or test
 
