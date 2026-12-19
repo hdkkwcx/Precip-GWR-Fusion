@@ -30,7 +30,6 @@ precipitation against rain gauges.
 | `reports/Interim_results/` | (Gitignored.) Interim Typst reports for the advisor; the plot scripts refresh their figures and tables. |
 | `reports/NOWAY/` | (Gitignored.) Two Typst notes on FY4B in the benchmark: the workflow, and why it scored worst. |
 | `reference_code/` | Git submodule with the earlier code this project grew from; kept for reference, never loaded. |
-| `Projects_Pending_Handover/` | Handover notes from finished pieces of work. |
 | `assets/` | Static images. |
 
 ## Reproduce the paper

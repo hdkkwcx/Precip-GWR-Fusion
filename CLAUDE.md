@@ -154,8 +154,8 @@ using Main.BenchmarkDiagnostics
   `BENCHMARK_RUNS`.
 - Every flag's details (FY4B_QM and its options, the fusion variants, `--matched-products`, the
   final run's two configurations) are in `.claude/rules/benchmark-fy4b-flags.md`, which loads when a
-  benchmark or FY4B file is opened. Every FY4B try is listed in
-  `Projects_Pending_Handover/fy4b_tries.md`.
+  benchmark or FY4B file is opened. Every FY4B try is listed in `reports/paper/fy4b_tries.csv`, in
+  words only; the numbers and commits are in the removed register, `git show 11e1d61:Projects_Pending_Handover/fy4b_tries.md`.
 
 ## Working rules
 

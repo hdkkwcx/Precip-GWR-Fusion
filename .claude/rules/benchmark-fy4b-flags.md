@@ -14,7 +14,8 @@ paths:
 
 # Interpolation benchmark invariants: the per-flag details
 
-Every FY4B try is listed in `Projects_Pending_Handover/fy4b_tries.md`.
+Every FY4B try is listed in `reports/paper/fy4b_tries.csv`, in words only. The numbers and commits are
+in the removed register: `git show 11e1d61:Projects_Pending_Handover/fy4b_tries.md`.
 
 `scripts/trace_fy4b_process.jl` traces FY4B from the raw files to the paper's numbers, checked; then
 `scripts/plot_fy4b_process.py` draws the page (`list_fy4b_raw_files.jl` first lists the raw drive),
@@ -64,8 +65,7 @@ and `scripts/plot_fy4b_methods.py` the page of formulas, each checked by
   agreement bands a FY4B kept only where GPM or GSMaP also calls the cell wet, and 0 where FY4B is
   wet alone (`SatelliteFusion.confirmed_by_others`). It reads no gauge and fits nothing, so only
   `MERGED_*` and the agreement blends move. `scripts/compare_fy4b_fusion_same_hours.jl --confirmed`
-  judges it against the paper run by the last FY4B try's stricter rule. Every FY4B try is listed in
-  `Projects_Pending_Handover/fy4b_tries.md`.
+  judges it against the paper run by the last FY4B try's stricter rule.
 - By default the CLI scores uncalibrated IMERG (`GPM_uncal`, output suffix `_gpmuncal`).
   `--gpm-cal` scores calibrated `GPM` instead. `benchmark_config`'s `gpm_uncal` keyword defaults
   to `true` as well; the verify scripts pass `gpm_uncal=false` to reproduce the calibrated baselines.

@@ -1,7 +1,9 @@
 # Roadmap
 
-Ideas that are planned but not built. What is already done for FY4B is in
-`Projects_Pending_Handover/fy4b_quality_handover.md`.
+Ideas that are planned but not built. What is already done for FY4B is in two notes that were removed
+from the tree and stay in git history:
+- the handover: `git show 11e1d61:Projects_Pending_Handover/fy4b_quality_handover.md`;
+- the register of tries: `git show 11e1d61:Projects_Pending_Handover/fy4b_tries.md`.
 
 ## FY4B: a substantial gain in hourly correlation
 
@@ -48,7 +50,7 @@ The user stopped it after the screen on 2026-11-01, and asked for the benchmark 
     - The gap to IMERG Uncal's agreement blend does not close (+2.1% on its own cells, against +2.0% for `FY4B_QM`).
     - `mixed_gwr` fails balanced fold 2 for `FY4B_TS_E`; on `FY4B_QM`'s own mask the agreement blend
       is +0.27% (−0.29..+0.83).
-    - It is try 16 in `Projects_Pending_Handover/fy4b_tries.md`.
+    - It is try 16 in the register.
 - **Not built:** the 15-minute quarters, the product-quality features, hour of day and elevation.
   Nothing so far argues for them: the context adds little, and the raw gain is gone after MGWR and
   the blend.
@@ -101,8 +103,8 @@ No gain is promised: FY4B's own information, an infrared-based estimate, sets th
 ## FY4B: confirmed FY4B in the merges only (exploratory)
 
 **Status (2026-11-09): not built.** The user parked it as an exploratory approach while try 15 ran.
-Try 15 put confirmed FY4B in the merges *and* the agreement bands (`--fy4b-confirm-fusion`; register
-in `Projects_Pending_Handover/fy4b_tries.md`).
+Try 15 put confirmed FY4B in the merges *and* the agreement bands (`--fy4b-confirm-fusion`; see
+the register).
 
 **Update (2026-11-10): try 15 failed, so this stays parked unless asked.** This variant would share try
 15's merged anchor. That anchor's raw gain (MERGED_MEAN −0.97%) is gone after MGWR (+0.17%,
