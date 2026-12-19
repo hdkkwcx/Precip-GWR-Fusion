@@ -166,6 +166,10 @@ using Main.BenchmarkDiagnostics
   matched data, `output/` holds all program results (never write results back to `data/`),
   `reports/` holds the paper (`reports/paper/`) and every written report (gitignored), and `assets/` holds
   images and diagrams. Never create scratch scripts, data or images in the repo root.
+- `output/`'s top level holds only what the paper or a live script uses; `output/README.md` lists it.
+  A log goes in `output/logs/`, and a closed experiment's folder in `output/archive/` (scripts still
+  look at the top level, so move it back to rerun one: `output/archive/MOVED.csv`). Never rename or
+  move a folder that `reports/paper/sources.toml` names: the paper's provenance records its path.
 - Only modify code relevant to the current task. Avoid unrelated refactoring, keep existing
   function names and parameters unless the task needs a change, and never delete existing
   functionality. If you notice other problems, point them out instead of fixing them.

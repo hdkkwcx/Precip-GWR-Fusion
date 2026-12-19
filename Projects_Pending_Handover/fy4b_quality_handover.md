@@ -56,13 +56,13 @@ flatter anchor with a higher r help MGWR and the agreement blend? Benchmark work
     moves. The end-to-end test asserts that.
   - It is refused with `--fy4b-qm-crossed`, because its tables are not held out in time.
 - `scripts/compare_fy4b_two_stage_benchmark.jl` scores it against FY4B_QM and plain FY4B from the run's
-  out-of-fold files. Output: `output/fy4b_two_stage_benchmark_comparison/` (`paired.csv`, `rule.csv`,
-  `provenance.csv`). Log: `output/compare_fy4b_two_stage_benchmark.log`. Intervals are 95%, over whole 7-day blocks.
+  out-of-fold files. Output: `output/archive/fy4b_tries/fy4b_two_stage_benchmark_comparison/` (`paired.csv`, `rule.csv`,
+  `provenance.csv`). Log: `output/logs/archive/compare_fy4b_two_stage_benchmark.log`. Intervals are 95%, over whole 7-day blocks.
 - `410e2c1`: the same pair again on FY4B_QM's own mask (role `two_stage_qm_mask`), reported only.
 - **Run:** clean at `424dfc9`: the paper's `benchmark` command plus `--fy4b-twostage`.
-  - Folder: `output/interpolation_benchmark_full_..._fy4bqm_fy4bqmadapt_fy4btwostage_gpmuncal`, a link to
+  - Folder: `output/archive/benchmark_runs/interpolation_benchmark_full_..._fy4bqm_fy4bqmadapt_fy4btwostage_gpmuncal`, a link to
     `/Volumes/T9/GGGG_output/` (the internal disk is nearly full).
-  - Log: `output/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_fy4btwostage.log`.
+  - Log: `output/logs/archive/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_fy4btwostage.log`.
   - The comparison ran clean at `410e2c1`.
 - **Guard passed:** every product of the paper run keeps its `raw`, `adw`, `mgwr`, both blends and its mask, cell
   for cell. (`residual_gwr` is left out of the guard: threading can move it in the last digit between runs.)
@@ -210,8 +210,8 @@ enters the benchmark, and no paper number moves.
 - **Runs:** clean at `ef5d7ab`.
   - The default mode first, which reproduces the old `metrics.csv`, `paired.csv` and `context_tables.csv` byte for
     byte.
-  - Then `--crossed`, which took 3.3 min. Log: `output/fy4b_two_stage_screen_crossed.log`. Output:
-    `output/fy4b_two_stage_screen_crossed/`.
+  - Then `--crossed`, which took 3.3 min. Log: `output/logs/archive/fy4b_two_stage_screen_crossed.log`. Output:
+    `output/archive/fy4b_tries/fy4b_two_stage_screen_crossed/`.
   - A first `--crossed` run had a dirty tree (an uncommitted ROADMAP edit). Its outputs were identical, and it was
     rerun clean.
 - **Guards passed:**
@@ -314,10 +314,10 @@ julia -t 4 --project=. scripts/run_interpolation_benchmark.jl full --nested-cova
   --fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --fy4b-qm --fy4b-qm-adaptive \
   --fy4b-confirm-fusion
 ```
-- **On the T9:** `/Volumes/T9/GGGG_output/<run>`, linked as `output/<run>`.
-- **Logs:** `output/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_fy4bconfirm.log` and
-  `output/compare_fy4b_confirmed_fusion.log`.
-- **Comparison:** `output/fy4b_confirmed_fusion_comparison/`, holding `paired.csv`, `periods.csv`,
+- **On the T9:** `/Volumes/T9/GGGG_output/<run>`, linked as `output/archive/benchmark_runs/<run>`.
+- **Logs:** `output/logs/archive/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_fy4bconfirm.log` and
+  `output/logs/archive/compare_fy4b_confirmed_fusion.log`.
+- **Comparison:** `output/archive/fy4b_tries/fy4b_confirmed_fusion_comparison/`, holding `paired.csv`, `periods.csv`,
   `confirmed_raw.csv`, `ols_weights.csv`, `fold_status.csv`, `selection.csv` and `provenance.csv`.
 - **Guards passed:**
   - the same 237 stations, 20,087 hours and folds as the paper run;
@@ -453,14 +453,14 @@ julia -t 4 --project=. scripts/run_interpolation_benchmark.jl full --nested-cova
   --fy4b-qm-crossed --fy4b-qm-fusion
 ```
 - **The output is on the T9.** The 11 GB folder is at `/Volumes/T9/GGGG_output/<run>`, linked as
-  `output/interpolation_benchmark_full_..._fy4bqmadapt_qmcrossed_qmfusion_gpmuncal`. The Mac had only 14 GB free,
+  `output/archive/benchmark_runs/interpolation_benchmark_full_..._fy4bqmadapt_qmcrossed_qmfusion_gpmuncal`. The Mac had only 14 GB free,
   and the user chose the T9. Plug the T9 in to reread it.
-- **Logs:** `output/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_qmcrossed_qmfusion.log`,
-  `output/compare_fy4b_qm_crossed_fusion.log` and `output/compare_fy4b_quality_qmcrossed.log`.
+- **Logs:** `output/logs/archive/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_qmcrossed_qmfusion.log`,
+  `output/logs/archive/compare_fy4b_qm_crossed_fusion.log` and `output/logs/archive/compare_fy4b_quality_qmcrossed.log`.
 - **Output:**
-  - `output/fy4b_qm_crossed_fusion_comparison/` (`paired.csv`, `fold_status.csv`, `selection.csv`,
+  - `output/archive/fy4b_tries/fy4b_qm_crossed_fusion_comparison/` (`paired.csv`, `fold_status.csv`, `selection.csv`,
     `provenance.csv`);
-  - `output/fy4b_quality_fy4bw3h0_fy4bqm_fy4bqmadapt_qmcrossed_qmfusion_gpmuncal_matched_block7d/`.
+  - `output/archive/fy4b_tries/fy4b_quality_fy4bw3h0_fy4bqm_fy4bqmadapt_qmcrossed_qmfusion_gpmuncal_matched_block7d/`.
 - **Guards passed:**
   - the same 237 stations, 20,087 hours and folds as the paper run;
   - plain FY4B, GPM_uncal and GSMaP raw, adw, mgwr and blend_mgwr identical in both schemes;
@@ -538,7 +538,7 @@ would count FY4B's wet call twice. The test was of FY4B_QM *in place of* plain F
   out-of-fusion run to the paper run, so it compares the qmfusion run (`b55a3a9`, FY4B_QM in) against the paper run
   (`fe421b3`, plain FY4B in). Same product list, hours and seeds, and every guard field (raw, adw, mgwr, blend_mgwr
   of GPM_uncal, GSMaP, FY4B, FY4B_QM) is identical, so the two differ in the fusion alone. The script, its log,
-  `paired.csv`, `selection.csv` and `fold_status.csv` are in `output/fy4b_qm_vs_plain_in_fusion_scratch/`; the
+  `paired.csv`, `selection.csv` and `fold_status.csv` are in `output/archive/fy4b_tries/fy4b_qm_vs_plain_in_fusion_scratch/`; the
   script's diff from the committed one is the baseline config, the output folder and no provenance. It uses day
   blocks (1,000 reps) and each product's own mask, not the paper's 7-day blocks and matched sample, so its
   numbers are for the decision, not for the paper.
@@ -612,8 +612,8 @@ gate would have been "FY4B + reanalysis". No paper text or number changes.
     `fy4b_qm_rh_gate_cuts.csv`;
   - `scripts/compare_fy4b_humidity_gate.jl` (`423b2f4`), committed with its rule before the run;
   - review bump `682655a`.
-- **Run:** clean at `682655a`, `-t 4`, 3 h 52 min, 12 GB. Log: `output/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_qmfusion_qmrhgate.log`.
-  Output: `..._qmfusion_qmrhgate_gpmuncal/`; comparison in `output/fy4b_humidity_gate_comparison/`.
+- **Run:** clean at `682655a`, `-t 4`, 3 h 52 min, 12 GB. Log: `output/logs/archive/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_qmfusion_qmrhgate.log`.
+  Output: `..._qmfusion_qmrhgate_gpmuncal/`; comparison in `output/archive/fy4b_tries/fy4b_humidity_gate_comparison/`.
 - **Guards passed:**
   - every base product's `raw`, `adw`, `mgwr`, both blends and mask are identical, cell for cell, to the paper's
     `fy4b_benchmark` run;
@@ -667,8 +667,8 @@ multi-day episodes. On §3.4's raw −16.9%, week blocks had widened the interva
   - `scripts/compare_interval_blocks.jl` (`1ceb0fe`), its reading committed before the runs. `c5a172a` loosened
     one check: `fy4b_quality`'s point estimates differ across block lengths by summation order alone (≤ 1.3e-12
     relative).
-- **Runs:** all clean, about 2 min each for N = 1, 7, 14. Logs: `output/interval_block_runs.log`, `output/*_block{N}d.log`,
-  `output/compare_interval_blocks.log`. Output: `output/interval_block_check/` (`verdicts.csv`, `summary.csv`).
+- **Runs:** all clean, about 2 min each for N = 1, 7, 14. Logs: `output/logs/archive/interval_block_runs.log`, `output/logs/archive/*_block{N}d.log`,
+  `output/logs/archive/compare_interval_blocks.log`. Output: `output/archive/earlier_runs/interval_block_check/` (`verdicts.csv`, `summary.csv`).
 - **Guard passed:** every `--block-days 1` file is byte-identical to the published one, across
   `paired_comparisons_by_method.csv`, the four fusion tables and `fy4b_quality/paired.csv`.
 
@@ -740,8 +740,8 @@ text or number changes here: what §3.4 says is the user's call.
   - `scripts/check_fy4b_qm_time_holdout.jl` (`27f2278`), its reading committed before the run. Review bump
     `456b9cf`, for the new module only.
   - `scripts/explain_fy4b_qm_time_holdout.jl` (`3e45ae6`), written after that result, with no verdict of its own.
-- **Runs:** both clean, 3 min each. Logs: `output/check_fy4b_qm_time_holdout.log`,
-  `output/explain_fy4b_qm_time_holdout.log`. Output: `output/fy4b_qm_time_holdout/`,
+- **Runs:** both clean, 3 min each. Logs: `output/logs/archive/check_fy4b_qm_time_holdout.log`,
+  `output/logs/archive/explain_fy4b_qm_time_holdout.log`. Output: `output/archive/fy4b_tries/fy4b_qm_time_holdout/`,
   `output/fy4b_qm_time_holdout_explained/`.
 - **Guards passed:** the gauges-only version equals the run's `oof_raw.csv` in all 4,760,619 cells and
   reproduces `fy4b_quality` (−16.86%, r 0.246 vs 0.223). The pixel shift is not held out in time.
@@ -934,7 +934,7 @@ The budget's false rain sits in episodes FY4B alone cannot flag, so this asks wh
 ERA5-Land is reanalysis, not FY4B: anything kept is "FY4B + reanalysis" and could not run in real time.
 No paper number moves.
 - **Script:** `scripts/screen_fy4b_humidity.jl` (`3f1c3cc`), committed with its rule before any run, run
-  clean, 2 min. Log: `output/screen_fy4b_humidity.log`. Output: `output/fy4b_humidity_screen/`.
+  clean, 2 min. Log: `output/logs/archive/screen_fy4b_humidity.log`. Output: `output/archive/fy4b_tries/fy4b_humidity_screen/`.
 - **Setup:** as the CLT screen, on all grid hours. Held-out FY4B_QM equals the run's `oof_raw.csv` in all
   4,760,619 cells of both schemes.
 - **Alignment:** read as the benchmark reads its covariates, `load_era5_panel` at `time_utc + 9 h`, so an
@@ -1013,10 +1013,10 @@ FY4B-_AGRI--_N_DISK_1330E_L1-_FDI-_MULT_NOM_20220923073000_20220923074459_4000M_
 The user asked what makes FY4B hard to improve. No paper number moves, and nothing here is cited yet:
 the script is not a step in `paper/sources.toml`.
 - **Script:** `scripts/diagnose_fy4b_error_budget.jl` (`5a8e9d5`), run clean, 25 s. It fits nothing.
-  Log: `output/fy4b_error_budget.log`. Output: `output/fy4b_error_budget/`.
+  Log: `output/logs/archive/fy4b_error_budget.log`. Output: `output/archive/fy4b_tries/fy4b_error_budget/`.
 - **Sample:** the raw fields of the `fy4b_benchmark` run, on the cells all four products score
   (4,452,108 of 4,760,619, balanced spatial).
-- **Check:** FY4B_QM and FY4B on their shared mask reproduce `output/fy4b_quality/paired.csv` in both
+- **Check:** FY4B_QM and FY4B on their shared mask reproduce `output/archive/fy4b_tries/fy4b_quality/paired.csv` in both
   schemes (balanced: n 4,476,387, RMSE 0.95005 and 1.14265).
 
 ### What it finds
@@ -1107,8 +1107,8 @@ number moves.
     --fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --fy4b-qm --fy4b-qm-adaptive \
     --fy4b-out-of-fusion
   ```
-  Logs: `output/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_fy4bnofusion.log`,
-  `output/compare_fy4b_fusion_same_hours.log`. Output: `output/fy4b_same_hours_comparison/`
+  Logs: `output/logs/archive/full_benchmark_fy4bw3h0_fy4bqm_fy4bqmadapt_fy4bnofusion.log`,
+  `output/logs/archive/compare_fy4b_fusion_same_hours.log`. Output: `output/archive/fy4b_tries/fy4b_same_hours_comparison/`
   (`paired.csv`, `fold_status.csv`, `selection.csv`, `provenance.csv`).
 - **Checks passed:** the same 237 stations, 20,087-hour grid, gauges and folds. Every `raw`, `adw`,
   `mgwr` and `blend_mgwr` of GPM_uncal, GSMaP, FY4B and FY4B_QM is identical in both arms, NaNs and
@@ -1176,7 +1176,8 @@ Previous, last bullet).
   CLAUDE.md's RQ2 line names the flag.
 - **Run** (clean, at `8c5709b`, about 40 s):
   `julia --project=. scripts/run_satellite_temporal_evaluation.jl --with-fy4b --fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv`
-  writes `output/satellite_temporal_evaluation_fy4bw3h0_gpmuncal/` (log in `output/logs/rq2_fy4b_w3.log`).
+  writes `output/satellite_temporal_evaluation_fy4bw3h0_gpmuncal/`, now in `output/archive/earlier_runs/`
+  (log in `output/logs/rq2_fy4b_w3.log`).
   - The `all_products` sample: 19,818 hours and 298,653 gauge-wet cells, against 13,243 and
     214,803 on the first series.
   - Scope numbers (FY4B vs GPM_uncal, GSMaP), with the first series in brackets:
@@ -1228,7 +1229,7 @@ The user asked for the FY4B paragraph, on the framing decided below ("raising FY
     not assessed on the peaks.
   - "What remains" gains the line "FY4B (§3.4): complete".
 - **Numbers:** `scripts/compare_fy4b_quality.jl` (`9edc185`, run clean, 20 s), written to
-  `output/fy4b_quality/paired.csv`.
+  `output/archive/fy4b_tries/fy4b_quality/paired.csv`.
   - It scores FY4B_QM against FY4B, GPM_uncal and GSMaP (raw, mgwr, agreement blend) in the FY4B
     benchmark run, with a paired day-block bootstrap (1000 reps, seed 20261101).
   - Its point estimates equal the scratch `rank_qmfusion.csv` (−16.86 / −5.36 / −0.80%, and
@@ -1305,7 +1306,7 @@ The user downloaded July 2023 of `CLT` (2,921 quarter files, 5.8 GB, on the T9 a
     So FY4B's QPE already applies the cloud mask: it never rains on a clear pixel.
   - The module's counts equal a direct full-array read at two stations and two shifts.
 - **Screen:** `scripts/screen_fy4b_clt.jl`, run at `73a0906` from a clean tree, 2 min. Log:
-  `output/screen_fy4b_clt.log`. Output: `output/fy4b_clt_screen/`.
+  `output/logs/archive/screen_fy4b_clt.log`. Output: `output/archive/fy4b_tries/fy4b_clt_screen/`.
   - It reuses the two-stage screen's setup: the §0a run's grid, folds and per-fold FY4B_QM.
     Held-out FY4B_QM equals that run's `oof_raw.csv` in all 4,760,619 cells of both schemes.
   - CLT: 694 of 744 July hours complete (the daily 14:15 UTC gap and a few others). 688 of them
@@ -1381,8 +1382,8 @@ unchanged.
 
 ### 1. A whole-hour time shift: no
 
-- **Script:** `scripts/screen_fy4b_time_shift.jl`. Log: `output/screen_fy4b_time_shift.log`.
-  Output: `output/fy4b_time_shift_screen/`. It scores the gauge at hour t against the rebuilt FY4B
+- **Script:** `scripts/screen_fy4b_time_shift.jl`. Log: `output/logs/archive/screen_fy4b_time_shift.log`.
+  Output: `output/archive/fy4b_tries/fy4b_time_shift_screen/`. It scores the gauge at hour t against the rebuilt FY4B
   (w3, before shift and QM) at t+k, k = −3..+3, per season × regime.
 - **Summer and autumn:** the best k is 0 in every regime. The summer composite peak is still late
   on the rebuilt file (diurnal phase +1.4 h, as RQ2 found on the old file). But hour by hour,
@@ -1399,8 +1400,8 @@ unchanged.
 
 ### 2. 105°E against 133°E: not shown
 
-- **Script:** `scripts/compare_fy4b_by_position.jl`. Log: `output/compare_fy4b_by_position.log`.
-  Output: `output/fy4b_by_position/`.
+- **Script:** `scripts/compare_fy4b_by_position.jl`. Log: `output/logs/archive/compare_fy4b_by_position.log`.
+  Output: `output/archive/fy4b_tries/fy4b_by_position/`.
   - It reads the qmfusion run's out-of-fold files.
   - It compares regimes on JJA+SON only, so each regime contributes one year.
   - GPM_uncal's same field is the yardstick for each year's weather.
@@ -1497,8 +1498,8 @@ seed. The numbers below are kept as the record of this check.
 The user asked whether FY4B should go back into the main benchmark; the paper run leaves it out
 (`_nofy4b`). This was checked from the two existing runs, with nothing refitted.
 - **Script:** `scripts/compare_fy4b_in_fusion.jl` (`80287f2`, branch `fy4b/fusion-check`). It was
-  run from a clean tree and takes under a minute. Log: `output/compare_fy4b_in_fusion.log`.
-  Output: `output/fy4b_in_fusion_comparison/` (`paired.csv`, `provenance.csv`).
+  run from a clean tree and takes under a minute. Log: `output/logs/archive/compare_fy4b_in_fusion.log`.
+  Output: `output/archive/fy4b_tries/fy4b_in_fusion_comparison/` (`paired.csv`, `provenance.csv`).
 - **What it compares:** the paper run (`_nofy4b_gpmuncal`, `3ef424c`) against the qmfusion run
   (`b55a3a9`, FY4B_QM in the merges and bands). Each field is scored against the same field in the
   other run, on the cells both runs score: FY4B's 20,087 hours and both evaluation masks.
@@ -1568,11 +1569,11 @@ The user asked for a full nested run of both band-0 ideas from the screen below.
   existing row moves and that bands 1–9 repeat the agreement weights. The review bump is
   `53367fe`.
 - **Run:** started at `8232154` from a clean tree with `-t 4` and the §0a command plus
-  `--blend-dry-band`. Log: `output/full_benchmark_blenddry_qmfusion.log`. Output:
-  `output/interpolation_benchmark_full_joint_covariates_nested_mgwrintercept_only_satwetblend_blendagrenv_blenddry_fusedanchor_fy4bw3h0_fy4bqm_fy4bqmadapt_qmfusion_gpmuncal/`.
+  `--blend-dry-band`. Log: `output/logs/archive/full_benchmark_blenddry_qmfusion.log`. Output:
+  `output/archive/benchmark_runs/interpolation_benchmark_full_joint_covariates_nested_mgwrintercept_only_satwetblend_blendagrenv_blenddry_fusedanchor_fy4bw3h0_fy4bqm_fy4bqmadapt_qmfusion_gpmuncal/`.
 - **Scored** with `julia --project=. scripts/compare_blend_dry_band.jl` (`fd59d5f`), run at
-  `3e3a6f4` from a clean tree. Log: `output/compare_blend_dry_band.log`. Output:
-  `output/blend_dry_band_comparison/` (`paired.csv`, `dry_weights.csv`, `provenance.csv`).
+  `3e3a6f4` from a clean tree. Log: `output/logs/archive/compare_blend_dry_band.log`. Output:
+  `output/archive/fy4b_tries/blend_dry_band_comparison/` (`paired.csv`, `dry_weights.csv`, `provenance.csv`).
   - **Nothing else moved:** 7,344 pooled, 36,720 fold and 44,064 stratified reference rows are
     unchanged (largest relative difference 0), and so are the 360 `blend_selection.csv` rows.
     Bands 1–9 of both dry axes repeat the agreement weights.
@@ -1636,8 +1637,8 @@ FY4B_QM, balanced spatial, each against the agreement blend (95% day-block inter
     and MERGED_OLS 0.7244, against ADW ≈ 0.746.
   - **One subtlety:** the shift, QM and strength are fitted on all of a fold's training stations,
     including the inner hold-out group that κ and λ are tuned on.
-- **Screen:** `scripts/screen_fy4b_blend_headroom.jl` → `output/fy4b_blend_headroom/` (log
-  `output/fy4b_blend_headroom.log`).
+- **Screen:** `scripts/screen_fy4b_blend_headroom.jl` → `output/archive/fy4b_tries/fy4b_blend_headroom/` (log
+  `output/logs/archive/fy4b_blend_headroom.log`).
   - Run at `7073072` from a clean tree; it takes 0.6 min. The first run, at `4d44e59`, printed
     the same numbers.
   - It reads the §0a run's out-of-fold files. As a guard, it rebuilds both blends for FY4B,
@@ -1748,8 +1749,8 @@ spatial, against K0:
     false values toward typical gauge amounts, and that needs no context.
   - `FY4B_TS_O`: the classes with the highest P are called wet until they cover the training
     gauges' wet count. A wet hour keeps `FY4B_QM`'s amount.
-- **Screen:** `scripts/screen_fy4b_two_stage.jl` → `output/fy4b_two_stage_screen/` (log
-  `output/fy4b_two_stage_screen.log`).
+- **Screen:** `scripts/screen_fy4b_two_stage.jl` → `output/archive/fy4b_tries/fy4b_two_stage_screen/` (log
+  `output/logs/archive/fy4b_two_stage_screen.log`).
   - Run at `978ef74` from a clean tree; it takes 2 min.
   - It uses the §0a run's grid, folds and per-fold `FY4B_QM`. Its held-out `FY4B_QM` equals that
     run's `oof_raw.csv` in all 4,760,619 cells of both schemes.
@@ -1838,7 +1839,7 @@ Held-out raw scores, balanced spatial:
 - **Full run:** `..._fusedanchor_fy4bw3h0_fy4bqm_fy4bqmadapt_qmfusion_gpmuncal`, at `b55a3a9`, clean
   tree, the §0b flags plus both options. FY4B's and GPM_uncal's raw and mgwr rows are identical
   to §0b's run (checked cell by cell).
-- **Analysis:** `output/fy4b_partB_analysis/qmfusion/` (`paired_qmfusion.csv` against §0b's
+- **Analysis:** `output/archive/fy4b_tries/fy4b_partB_analysis/qmfusion/` (`paired_qmfusion.csv` against §0b's
   run, `rank_qmfusion.csv` within this run, `monthly_qm.txt`, and their scripts).
 
 Balanced spatial, change in RMSE; "sig" means the 95% day-block CI excludes 0:
@@ -1894,7 +1895,7 @@ Balanced spatial, change in RMSE; "sig" means the 95% day-block CI excludes 0:
   `full --nested-covariates --satellite-wet-blend --blend-axis agreement_envelope --fused-anchor --with-fy4b`.
   - `..._fusedanchor_fy4bw3h0_fy4bqm_gpmuncal`: `--fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --fy4b-qm`.
   - `..._fusedanchor_fy4bw1h0_gpmuncal`: `--fy4b-file .../fy4b_w1_h0.csv` (completeness only).
-- **Paired analysis** on shared cells, with a day-block bootstrap: `output/fy4b_partB_analysis/`
+- **Paired analysis** on shared cells, with a day-block bootstrap: `output/archive/fy4b_tries/fy4b_partB_analysis/`
   (`paired.csv`, `pooled.txt`, and the scripts that made them).
 
 Balanced spatial, change in RMSE (mm/h); "sig" means the 95% CI excludes 0:
@@ -1995,8 +1996,8 @@ julia -t 4 --project=. scripts/run_interpolation_benchmark.jl full --nested-cova
   --satellite-wet-blend --blend-axis agreement_envelope --fused-anchor --with-fy4b
 ```
 
-- Output: `output/interpolation_benchmark_full_joint_covariates_nested_mgwrintercept_only_satwetblend_blendagrenv_fusedanchor_gpmuncal/`
-- Log: `output/full_benchmark_fusedanchor_gpmuncal.log` (exit 0, about 2 h)
+- Output: `output/archive/benchmark_runs/interpolation_benchmark_full_joint_covariates_nested_mgwrintercept_only_satwetblend_blendagrenv_fusedanchor_gpmuncal/`
+- Log: `output/logs/archive/full_benchmark_fusedanchor_gpmuncal.log` (exit 0, about 2 h)
 - Common grid: 13,471 hours, which is FY4B's own coverage. The no-FY4B paper run has 26,304.
 - Still valid after the GSMaP fix (§3.2): full mode always read the full-year GSMaP file.
 
@@ -2038,7 +2039,7 @@ Taken from the current processed file,
 | Problem | Evidence | Fix |
 |---|---|---|
 | Download gaps | Months present: 2022 Jun–Sep; 2023 May–Sep plus 19% of Apr; 2024 every month but Feb. The original download was Jun–Sep only | Redownload the missing months (§6) |
-| Strict 4-of-4 rule | An hour with any one of its four 15-min files missing becomes NaN. The 14:15 UTC file never exists in 2022–2024, so the 22–23 Beijing hour (label 23:00) is **always** missing | Keep the strict rule (user's decision, 2026-10-30) and close the gaps at the source: download the missing 15-min files (list in `output/fy4b_download/`). **Never** fill from the native one-hour files: they are gauge-corrected (§4.1) |
+| Strict 4-of-4 rule | An hour with any one of its four 15-min files missing becomes NaN. The 14:15 UTC file never exists in 2022–2024, so the 22–23 Beijing hour (label 23:00) is **always** missing | Keep the strict rule (user's decision, 2026-10-30) and close the gaps at the source: download the missing 15-min files (list in `output/archive/data_checks/fy4b_download/`). **Never** fill from the native one-hour files: they are gauge-corrected (§4.1) |
 | Ceiling at 20 mm/h | 1,430 station-hours sit exactly at 20.0 and none are above. The product itself declares `valid_range = [0, 20]` | Treat 20 as censored (≥ 20), not as a true value |
 | Location error | Point r is 0.23 but areal r is 0.43; POD 0.34, FAR 0.70 | Parallax correction (subpoints 133°E / 105°E) plus a neighbourhood mean |
 | Seasonal bias and timing | SON +132%, DJF −86%; the JJA diurnal peak comes 2 h late | Per-season (and per-regime) rain threshold plus quantile mapping, fitted per fold on the training gauges only, inside the benchmark. Fitting on all 237 gauges would move r by only about 0.001 (measured), but per-fold settles the reviewer question |
@@ -2139,7 +2140,7 @@ must then be plugged in for every FY4B step.
 1. ~~Read the NetCDF attributes~~ Done 2026-10-30, see §4.1. The raw data is on the T9 and linked
    as `data/FY4B`.
 2. Check coverage: count files per month and disk tag, and list the months that are still missing.
-3. ~~Download, re-extract, per-fold fixes~~ Done 2026-10-31, see §0b. (Plan text kept:) Download the missing 15-minute files (`output/fy4b_download/`). Then re-extract with the
+3. ~~Download, re-extract, per-fold fixes~~ Done 2026-10-31, see §0b. (Plan text kept:) Download the missing 15-minute files (`output/archive/data_checks/fy4b_download/`). Then re-extract with the
    strict 4-of-4 rule, censoring at 20, and parallax plus neighbourhood. The seasonal threshold and
    quantile map are fitted per fold inside the benchmark. The full plan is
    `~/.claude/plans/mutable-dazzling-bengio.md`. The reusable parts go in `src/sources/`; the run goes
