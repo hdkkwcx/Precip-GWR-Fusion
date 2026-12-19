@@ -12,9 +12,10 @@ directory name.
 
 ## Data safety
 
-`data/` and `output/` are gitignored, so git commands that reach ignored files reach the dataset.
-**Never run `git clean -x` or `git stash --all`**: `git clean -xfd` deletes all of `data/`
-outright, and `git stash --all` strips it off disk. Use `git clean -fd` (no `-x`) or
+`data/`, `output/` and `reports/` are gitignored, so git commands that reach ignored files reach the
+dataset and the paper, which git no longer keeps a copy of.
+**Never run `git clean -x` or `git stash --all`**: `git clean -xfd` deletes all of `data/` and
+`reports/` outright, and `git stash --all` strips them off disk. Use `git clean -fd` (no `-x`) or
 `git stash -u` instead; `git clean -xdn` is a dry run and is fine.
 
 `.claude/settings.json` denies `Edit`/`Write` into `data/` — results go to `output/`.
@@ -35,7 +36,7 @@ One-time setup for the paper workflow:
 ```sh
 python3.13 -m venv ~/.venvs/mixedgwr-plot && ~/.venvs/mixedgwr-plot/bin/pip install -r scripts/requirements-plot.txt
 export MIXEDGWR_PYTHON=~/.venvs/mixedgwr-plot/bin/python  # make_paper.jl draws the figures with it (in ~/.zshrc)
-ln -s ../../scripts/hooks/pre-commit .git/hooks/pre-commit # refuse a paper/ commit that fails the provenance check
+ln -s ../../scripts/hooks/pre-commit .git/hooks/pre-commit # idle while reports/ is gitignored: run /paper-check instead
 ```
 
 That venv redraws the paper's figures byte for byte (checked on Fig. 4). `/paper-check` and
@@ -162,16 +163,16 @@ using Main.BenchmarkDiagnostics
   Do not put one-off experiment workflows in `src/`.
 - `src/` takes data and configuration as parameters and never reads fixed local absolute paths.
 - Directories: `data/raw/` holds raw data (do not modify), `data/processed/` holds cleaned or
-  matched data, `output/` holds all program results (never write results back to `data/`), and
-  `assets/` holds images and diagrams. Never create scratch scripts, data or images in the repo
-  root.
+  matched data, `output/` holds all program results (never write results back to `data/`),
+  `reports/` holds the paper (`reports/paper/`) and every written report (gitignored), and `assets/` holds
+  images and diagrams. Never create scratch scripts, data or images in the repo root.
 - Only modify code relevant to the current task. Avoid unrelated refactoring, keep existing
   function names and parameters unless the task needs a change, and never delete existing
   functionality. If you notice other problems, point them out instead of fixing them.
 - Prefer simple, concise implementations that match the surrounding code.
 - A script whose outputs reach the paper records its provenance (`start_provenance` /
   `finish_provenance!`), and every figure, table and cited number gets a step in
-  `paper/sources.toml`; the paper never types a result. Details: `.claude/rules/paper-provenance.md`;
+  `reports/paper/sources.toml`; the paper never types a result. Details: `.claude/rules/paper-provenance.md`;
   `/paper-check` checks it.
 - The RQ1/RQ2 scripts (`run_heavy_rain_event_evaluation.jl`, `run_satellite_temporal_evaluation.jl`,
   `run_heavy_core_diagnostics.jl`) follow the benchmark's defaults; their options and the paper's

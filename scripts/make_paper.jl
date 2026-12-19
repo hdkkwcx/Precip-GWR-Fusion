@@ -4,9 +4,9 @@
 #
 #   julia --project=. scripts/make_paper.jl                 # dry run: what is reused, what would rerun
 #   julia --project=. scripts/make_paper.jl --only fig06b   # one figure, table or step, and what it needs
-#   julia --project=. scripts/make_paper.jl --run           # rerun what is missing or stale, refresh paper/
+#   julia --project=. scripts/make_paper.jl --run           # rerun what is missing or stale, refresh reports/paper/
 #
-# Walks the `[[step]]` graph in paper/sources.toml. An analysis or figure step is REUSE while its
+# Walks the `[[step]]` graph in reports/paper/sources.toml. An analysis or figure step is REUSE while its
 # marker exists and, when the marker is a provenance file, records a clean tree (`git_dirty*` =
 # false, as scripts/check_paper_provenance.py requires) and inputs whose SHA-256 still match; STALE
 # when it does not, or when a step it needs will rerun; MISSING without a marker. Data steps write
@@ -23,8 +23,8 @@
 #
 # `--run` refuses on a dirty tree, as every paper run starts clean. It runs the STALE and MISSING
 # steps with their own commands (logs in output/logs/<step>.log), copies each figure into
-# paper/figures/ when it differs from its source, re-exports paper/numbers/, runs the provenance
-# check and compiles paper/paper_plan.typ when typst is installed. A dry run only runs the check.
+# reports/paper/figures/ when it differs from its source, re-exports reports/paper/numbers/, runs the provenance
+# check and compiles reports/paper/paper_plan.typ when typst is installed. A dry run only runs the check.
 #
 # `--force <step>` treats one step as STALE; `--sources <path>` reads another sources.toml (for
 # testing). Python is $MIXEDGWR_PYTHON, else $PYTHON, else python3.13, else python3: the paper
@@ -158,7 +158,7 @@ end
 
 function parse_args(args)
     options = Dict{String,Any}("run" => false, "only" => nothing, "force" => String[],
-        "sources" => joinpath(ROOT, "paper", "sources.toml"))
+        "sources" => joinpath(ROOT, "reports", "paper", "sources.toml"))
     i = 1
     while i <= length(args)
         arg = args[i]
@@ -232,7 +232,7 @@ function main(args=ARGS)
         $(length(changed)) step(s) reused although code they ran has changed since: $(join(changed, ", ")).
         Not rerun automatically. Review each diff (git diff <commit> -- <files>); if a change can move
         the result, rerun with --run --force <step>, otherwise record the review as `reviewed = "<commit>"`
-        on the step in paper/sources.toml.""")
+        on the step in reports/paper/sources.toml.""")
 
     if options["run"]
         dirty = read(Cmd(`git status --porcelain`; dir=ROOT), String)
@@ -263,7 +263,7 @@ function main(args=ARGS)
         copies += 1
         options["run"] ? cp(source, paper; force=true) : println("  would copy $(item["source"]) -> $(item["paper"])")
     end
-    println(options["run"] ? "Copied $copies figure(s) into paper/figures/." :
+    println(options["run"] ? "Copied $copies figure(s) into reports/paper/figures/." :
         "$copies figure(s) differ from their source.")
 
     py = python()
@@ -272,8 +272,8 @@ function main(args=ARGS)
     ok = success(run(ignorestatus(Cmd(Cmd([py; "scripts/check_paper_provenance.py"]); dir=ROOT))))
     if options["run"] && ok
         typst = Sys.which("typst")
-        typst === nothing ? println("typst not found; paper/paper_plan.typ not compiled") :
-            run(Cmd(`$typst compile paper/paper_plan.typ`; dir=ROOT))
+        typst === nothing ? println("typst not found; reports/paper/paper_plan.typ not compiled") :
+            run(Cmd(`$typst compile reports/paper/paper_plan.typ`; dir=ROOT))
     end
     return ok
 end

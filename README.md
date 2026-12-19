@@ -26,21 +26,24 @@ precipitation against rain gauges.
 | `test/` | `julia --project=. -e 'using Pkg; Pkg.test()'` |
 | `data/` | Research inputs (gitignored): `raw/`, `processed/`, and a few older files at the top level. |
 | `output/` | Every program result, one folder per run, with its provenance (gitignored). |
-| `paper/` | The manuscript `paper_plan.typ`, its figures and cited numbers, and `sources.toml`, which says where each comes from. |
-| `Interim_results/` | Interim Typst reports for the advisor; the plot scripts refresh their figures and tables. |
+| `reports/paper/` | (Gitignored.) The manuscript `paper_plan.typ`, its figures and cited numbers, and `sources.toml`, which says where each comes from. |
+| `reports/Interim_results/` | (Gitignored.) Interim Typst reports for the advisor; the plot scripts refresh their figures and tables. |
+| `reports/NOWAY/` | (Gitignored.) Two Typst notes on FY4B in the benchmark: the workflow, and why it scored worst. |
 | `reference_code/` | Git submodule with the earlier code this project grew from; kept for reference, never loaded. |
 | `Projects_Pending_Handover/` | Handover notes from finished pieces of work. |
 | `assets/` | Static images. |
 
 ## Reproduce the paper
 
+`reports/` is gitignored, so a fresh clone has no `reports/paper/` and these commands need a copy of it.
+
 ```sh
 julia --project=. scripts/make_paper.jl                # what is reused, what would rerun (changes nothing)
 julia --project=. scripts/make_paper.jl --only fig06b  # one figure or table and the steps behind it
-julia --project=. scripts/make_paper.jl --run          # on a clean tree: rerun stale steps, refresh paper/
+julia --project=. scripts/make_paper.jl --run          # on a clean tree: rerun stale steps, refresh reports/paper/
 ```
 
-`paper/sources.toml` is the record: every figure and cited number names the step that makes it,
+`reports/paper/sources.toml` is the record: every figure and cited number names the step that makes it,
 and every step its exact command, its inputs and what it needs. The dry run lists all of them,
 including the data steps (which it never runs) and their inputs. In short:
 
@@ -51,7 +54,7 @@ including the data steps (which it never runs) and their inputs. In short:
 | Fig. 4 | `run_satellite_temporal_evaluation.jl` → `plot_satellite_temporal_evaluation.py` |
 | Figs. 6-7, Table 3 | `run_interpolation_benchmark.jl full …` → `run_claim_reassessment.jl` → `run_gauge_satellite_fusion.jl` → `plot_gauge_satellite_fusion.py --gpm-gsmap` |
 
-Figure numbers are still a draft. A figure's number lives in its `paper/figures/` file name and its
+Figure numbers are still a draft. A figure's number lives in its `reports/paper/figures/` file name and its
 `id` in `sources.toml`, not in the script names. `python scripts/check_paper_provenance.py` checks
 that everything in the paper traces back to committed code.
 

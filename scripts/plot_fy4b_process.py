@@ -4,7 +4,7 @@
 
 One self-contained HTML file (inline CSS, inline SVG, no library): FY4B from the raw 15-minute files
 to the numbers the paper cites, on the one path the paper uses. Every count comes from a CSV beside
-the page or from paper/numbers/*.json; the page computes shares and nothing else. It stops if the
+the page or from reports/paper/numbers/*.json; the page computes shares and nothing else. It stops if the
 trace's matched sample differs from the numbers the paper exports.
 """
 
@@ -22,7 +22,7 @@ from plot_provenance import write_plot_provenance
 ROOT = Path(__file__).resolve().parents[1]
 TRACE = ROOT / "output" / "fy4b_process_trace"
 MANIFEST = ROOT / "output" / "fy4b_raw_manifest"
-NUMBERS = ROOT / "paper" / "numbers"
+NUMBERS = ROOT / "reports" / "paper" / "numbers"
 PAGE = TRACE / "fy4b_process.html"
 # The companion page (scripts/plot_fy4b_methods.py): beside this one on disk; a published copy
 # passes its own address.
@@ -247,7 +247,7 @@ def build() -> str:
                                 ("scored gauge-hours", scored["gauge_hours"], rq3["n"]),
                                 ("scored hours", scored["hours"], rq3["hours"])):
         if n(ours) != theirs:
-            sys.exit(f"{label}: the trace has {n(ours)}, paper/numbers has {theirs}")
+            sys.exit(f"{label}: the trace has {n(ours)}, reports/paper/numbers has {theirs}")
 
     total_hours = sum(int(r["hours"]) for r in funnel.values())
     complete = int(funnel["complete"]["hours"])
@@ -262,7 +262,7 @@ def build() -> str:
     out.append(f'''<header class="top">
 <p class="eyebrow">Satellite precipitation correction · FY-4B AGRI QPE · Shiyan study area</p>
 <h1>FY4B process trace</h1>
-<p class="lead">How FY4B gets from the raw 15-minute files on the drive to the numbers in <code>paper/paper_plan.typ</code>,
+<p class="lead">How FY4B gets from the raw 15-minute files on the drive to the numbers in <code>reports/paper/paper_plan.typ</code>,
 stage by stage, with the count left after each stage. Only the path the paper uses is followed: the rebuilt 3 × 3 series
 as the third product of RQ1–RQ3, and corrected FY4B from the <code>benchmark</code> step.</p>
 <div class="meta">{status}
@@ -299,7 +299,7 @@ as the third product of RQ1–RQ3, and corrected FY4B from the <code>benchmark</
         ("Rescoring on one sample", "Every anchor and method is rescored on the gauge-hours where every anchor's prediction by every method exists.",
          f'{n(scored["gauge_hours"])} gauge-hours on {n(scored["hours"])} hours', "BenchmarkDiagnostics.matched_evaluation_mask"),
         ("Paper", "Table 3, §3.4, Tables 4 and 5 read the exported numbers; nothing is typed by hand.",
-         "paper/numbers/*.json", "scripts/export_paper_numbers.py"),
+         "reports/paper/numbers/*.json", "scripts/export_paper_numbers.py"),
     ]
     flow = "".join(f'<li><div class="what"><h3>{esc(name)}</h3><p>{esc(text)}</p><code>{esc(code)}</code></div>'
                    f'<div class="count">{esc(count)}</div></li>' for name, text, count, code in path_rows)
@@ -591,24 +591,24 @@ The last step is the benchmark's: {n(int(matched["gauge_hours"]) - int(scored["g
     clt = numbers("fy4b_clt")["rows"][0]
     clt_filter = numbers("fy4b_clt_filter")["rows"][0]
     out.append(section("paper", "9", "What the paper cites",
-                       f'The numbers below are the paper\'s own, read from <code>paper/numbers/*.json</code>. All held-out scores are on the {n(scored["gauge_hours"])} gauge-hours of stage 5.', f'''
+                       f'The numbers below are the paper\'s own, read from <code>reports/paper/numbers/*.json</code>. All held-out scores are on the {n(scored["gauge_hours"])} gauge-hours of stage 5.', f'''
 <h3>Draft Table 3: FY4B and corrected FY4B beside the other anchors</h3>
-{table3}{source("paper/numbers/methods_uncal.json", "output/gauge_satellite_fusion_…_matched_block7d/method_summary.csv")}
+{table3}{source("reports/paper/numbers/methods_uncal.json", "output/gauge_satellite_fusion_…_matched_block7d/method_summary.csv")}
 <p class="aside">RMSE in mm h⁻¹; CSI at 2 mm h⁻¹; the last two columns are RMSE reductions (positive is better). The paper's Table 3 prints the raw and blend rows.</p>
 <h3>§3.4: corrected FY4B against plain FY4B, GPM and GSMaP</h3>
-{quality}{source("paper/numbers/fy4b_quality.json", "scripts/compare_fy4b_quality.jl")}
+{quality}{source("reports/paper/numbers/fy4b_quality.json", "scripts/compare_fy4b_quality.jl")}
 <p class="aside">Negative is better for corrected FY4B. Intervals resample whole 7-day blocks.</p>
 <h3>§3.4: the same raw gain with whole weeks held out as well</h3>
-{holdout}{source("paper/numbers/fy4b_time_holdout.json", "scripts/check_fy4b_qm_time_holdout.jl")}
+{holdout}{source("reports/paper/numbers/fy4b_time_holdout.json", "scripts/check_fy4b_qm_time_holdout.jl")}
 <p>The raw gain against plain FY4B shrinks when the correction never sees the weeks it is scored on, and the gain in r is gone. The benchmark's corrected FY4B is the first row.</p>
 <h3>§3.4: the cloud-type pilot, July 2023</h3>
 <p>Hours dominated by ice cloud held {esc(clt["false_alarms"].lstrip("+"))}% of corrected FY4B's false alarms and {esc(clt["hits"].lstrip("+"))}% of its hits (false-alarm ratio {esc(clt["far"])}, against {esc(clt["far_gpm"])} for GPM).
 A filter on FY4B's own cloud type raised CSI at 0.1 mm h⁻¹ by {minus(clt_filter["csi"])} ({minus(clt_filter["csi_lo"])} to {minus(clt_filter["csi_hi"])}) over removing as many of its lightest rain hours. Not used.</p>
-{source("paper/numbers/fy4b_clt.json", "paper/numbers/fy4b_clt_filter.json")}
+{source("reports/paper/numbers/fy4b_clt.json", "reports/paper/numbers/fy4b_clt_filter.json")}
 <h3>Draft Table 4: the six RQ1 heavy-rain events, over their shared hours</h3>
-{events}{source("paper/numbers/fy4b_events_summary.json", "scripts/run_heavy_rain_event_fy4b.jl")}
+{events}{source("reports/paper/numbers/fy4b_events_summary.json", "scripts/run_heavy_rain_event_fy4b.jl")}
 <h3>Draft Table 5: plain or corrected FY4B in the merges and the bands (MGWR + agreement blend)</h3>
-{configs}{source("paper/numbers/fusion_configs.json", "scripts/compare_fy4b_fusion_configs.jl")}
+{configs}{source("reports/paper/numbers/fusion_configs.json", "scripts/compare_fy4b_fusion_configs.jl")}
 <p>Only the equal-weight merge gains, and its CSI at 8 mm h⁻¹ falls. Plain FY4B stays in the merges and the bands.</p>'''))
 
     # --- 10. Checks --------------------------------------------------------------------------------
@@ -625,9 +625,9 @@ A filter on FY4B's own cloud type raised CSI at 0.1 mm h⁻¹ by {minus(clt_filt
                   "—" if not r["git_dirty"] else ("clean" if r["git_dirty"] == "false" and r["git_dirty_at_end"] in ("false", "") else "uncommitted changes"),
                   "same file" if r["fy4b_file_sha256"] else "—"] for r in steps]
     out.append(section("provenance", "11", "Provenance of each step",
-                       "The steps of <code>paper/sources.toml</code> that make or read FY4B, with the commit and tree state each run recorded.",
+                       "The steps of <code>reports/paper/sources.toml</code> that make or read FY4B, with the commit and tree state each run recorded.",
                        table(["Step", "Command", "Commit", "Tree", "fy4b_w3_h0.csv (SHA-256)"], step_rows, cls="wrap")
-                       + source("paper/sources.toml", "each step's provenance file", "output/fy4b_process_trace/steps.csv")
+                       + source("reports/paper/sources.toml", "each step's provenance file", "output/fy4b_process_trace/steps.csv")
                        + '<p class="aside">"Same file" means the run recorded the SHA-256 of the <code>fy4b_w3_h0.csv</code> that is on disk now. Steps that read FY4B through the benchmark run\'s outputs record that run instead.</p>'))
 
     # --- 12. Tried and not kept ---------------------------------------------------------------------
@@ -635,7 +635,7 @@ A filter on FY4B's own cloud type raised CSI at 0.1 mm h⁻¹ by {minus(clt_filt
     out.append(section("tries", "12", "Tried and not kept",
                        f"The {len(tries)} FY4B fixes tried on the same gauges and hours (Draft Table S1). Tries 1–3 produced the path above; the rest changed nothing in it.",
                        table(["No.", "Date", "Fix tried", "Outcome"], [[esc(r["n"]), esc(r["date"]), esc(r["fix"]), esc(r["outcome"])] for r in tries], cls="wrap")
-                       + source("paper/fy4b_tries.csv", "Projects_Pending_Handover/fy4b_tries.md")))
+                       + source("reports/paper/fy4b_tries.csv", "Projects_Pending_Handover/fy4b_tries.md")))
 
     # --- 13. Points for the paper text ---------------------------------------------------------------
     gap = funnel["relocation_gap"]

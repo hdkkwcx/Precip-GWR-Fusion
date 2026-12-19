@@ -2,7 +2,7 @@
 
 Reads the CSVs written by `scripts/run_fused_anchor_lagnbr_report.jl` and writes PNG (300 dpi) and PDF figures
 to `output/fused_anchor_lagnbr/figures/`, then copies the figures and a set of rounded report tables into
-`Interim_results/` so the Typst report compiles from that folder alone:
+`reports/Interim_results/` so the Typst report compiles from that folder alone:
 
     "$MIXEDGWR_PYTHON" scripts/plot_fused_anchor_lagnbr.py
 
@@ -30,7 +30,7 @@ from matplotlib.lines import Line2D
 ROOT = Path(__file__).resolve().parents[1]
 RUN_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "output" / "fused_anchor_lagnbr"
 FIG_DIR = RUN_DIR / "figures"
-REPORT_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "Interim_results"
+REPORT_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "reports" / "Interim_results"
 
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"

@@ -8,7 +8,7 @@
 #   $MIXEDGWR_PYTHON scripts/plot_fy4b_process.py            # -> output/fy4b_process_trace/fy4b_process.html
 #
 # It follows the one path the paper uses: the rebuilt 3x3 series (fy4b_w3_h0.csv) as the third
-# product of RQ1-RQ3, and corrected FY4B (FY4B_QM) from the `benchmark` step of paper/sources.toml.
+# product of RQ1-RQ3, and corrected FY4B (FY4B_QM) from the `benchmark` step of reports/paper/sources.toml.
 # One CSV per stage, and checks.csv with every cross-check as pass or fail; the script exits with an
 # error when a check fails, after writing all tables. Nothing in the paper reads these tables, so
 # this is not a step of sources.toml.
@@ -28,7 +28,7 @@ const REBUILD_LOG = joinpath(ROOT, "output", "fy4b_rebuild_2022_2024.log")
 # scripts/list_fy4b_raw_files.jl's record of the raw drive; optional, since it needs the drive.
 const RAW_MANIFEST = joinpath(ROOT, "output", "fy4b_raw_manifest")
 const STUDY = joinpath(ROOT, "data", "processed", "study_area")
-const SOURCES = joinpath(ROOT, "paper", "sources.toml")
+const SOURCES = joinpath(ROOT, "reports", "paper", "sources.toml")
 const VARIANT = "fy4b_w3_h0"
 const WET = 0.1
 const FY4B_CAP = 20.0
@@ -37,7 +37,7 @@ const FY4B_CAP = 20.0
 const RECORD = DateTime(2022, 6, 1, 9):Hour(1):DateTime(2025, 1, 1, 8)
 # A file's UTC hour start to the hour-ending Beijing label the series carry.
 const LABEL_OFFSET = Hour(9)
-# The steps of paper/sources.toml that read or make FY4B, in the order the page walks them.
+# The steps of reports/paper/sources.toml that read or make FY4B, in the order the page walks them.
 const FY4B_STEPS = ["raw_fy4b", "fy4b_rebuild", "rq1_events", "rq1_cores", "rq2", "benchmark", "claims",
     "fusion", "fy4b_quality_week", "fy4b_time_holdout", "fy4b_clt", "rq1_fy4b", "benchmark_qmfusion",
     "fy4b_fusion_configs"]
@@ -206,7 +206,7 @@ function main()
         shifts=joinpath(run_dir, "fy4b_qm_shift_selection.csv"), maps=joinpath(run_dir, "fy4b_qm_maps.csv"),
         strengths=joinpath(run_dir, "fy4b_qm_strengths.csv"),
         fused=joinpath(run_dir, "fused_anchor_selection.csv"), blend=joinpath(run_dir, "blend_selection.csv"),
-        rq2_coverage, fusion_sample, sources=SOURCES, tries=joinpath(ROOT, "paper", "fy4b_tries.csv"),
+        rq2_coverage, fusion_sample, sources=SOURCES, tries=joinpath(ROOT, "reports", "paper", "fy4b_tries.csv"),
     )
     provenance = start_provenance(ROOT, OUTDIR; inputs=collect(values(files)))
     checks = DataFrame(check=String[], expected=String[], found=String[], pass=Bool[])

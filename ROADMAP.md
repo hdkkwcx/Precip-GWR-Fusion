@@ -138,10 +138,10 @@ MERGED_OLS only. The agreement bands would keep plain FY4B.
 
 - **Paper write-up of the FY4B work:**
   - a comparison script with provenance, replacing the scratch `output/fy4b_partB_analysis/paired.jl`;
-  - a `[[step]]` plus `[[table]]` blocks in `paper/sources.toml`;
+  - a `[[step]]` plus `[[table]]` blocks in `reports/paper/sources.toml`;
   - RQ2 on the rebuilt FY4B, which needs a `--fy4b-file` option in
     `run_satellite_temporal_evaluation.jl`;
-  - a rewrite of the scope note at `paper/paper_plan.typ:174`.
+  - a rewrite of the scope note at `reports/paper/paper_plan.typ:174`.
 - **Data gaps:** the official site has nothing more for 2022 Jan–May, Feb 2024, the daily 14:15 UTC
   file and about 2,400 scattered files (`output/fy4b_download_latest/`). Revisit only if a new
   source appears.

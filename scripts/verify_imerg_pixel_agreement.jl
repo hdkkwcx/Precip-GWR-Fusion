@@ -17,7 +17,7 @@ takes the best one; the interior gauges, where every rule agrees, validate the m
 
 It then recomputes the storm-core calibration ratio (`final_over_uncal`, cited as rq1_cores `cal`)
 with the Uncal value read at Earth Engine's pixel. The assertions at the end hold the numbers the
-caveat on `prep_gpm_uncal_stations` in paper/sources.toml quotes; if one fails, update that note.
+caveat on `prep_gpm_uncal_stations` in reports/paper/sources.toml quotes; if one fails, update that note.
 
     julia --project=. scripts/verify_imerg_pixel_agreement.jl
 
@@ -154,7 +154,7 @@ function main()
     all(interior.same_pixel) || error("an interior gauge's own pixel does not score best; the method cannot tell")
     maximum(mismatched.spread_earth_engine_pixel) < minimum(mismatched.spread_uncal_pixel) ||
         error("the two candidate pixels' ratio spreads overlap; the mismatches are not decisive")
-    # The numbers the caveat in paper/sources.toml quotes. If one moves, update that note.
+    # The numbers the caveat in reports/paper/sources.toml quotes. If one moves, update that note.
     (nrow(gauges), nrow(edge), nrow(mismatched)) == (237, 73, 49) || error("gauge counts moved")
     Dict(Tuple(r[[:di, :dj]]) => r.gauges for r in eachrow(offsets)) == Dict((-1, 0) => 33, (0, -1) => 13, (-1, -1) => 3) ||
         error("the mismatch directions moved")
