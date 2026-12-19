@@ -22,7 +22,7 @@ precipitation against rain gauges.
 | Folder | Holds |
 |---|---|
 | `src/` | Reusable code: the GWR library (`core/`: kernels, distances, local solvers, mixed/multiscale GWR, metrics), data sources, variable selection, models, evaluation (`benchmark/`), the MGER pipeline and shared utilities (`util/`). See `CLAUDE.md` for how each tier is loaded. |
-| `scripts/` | Entry points, grouped by prefix: `download_*` / `gee_export_*` fetch raw data, `prepare_*` build `data/processed/`, `run_*` are the analyses, `verify_*` regression gates, `plot_*` the figures, and `make_paper.jl` rebuilds the paper. |
+| `scripts/` | Entry points, grouped by prefix: `download_*` fetch raw data (with the Earth Engine exports in `gee/`), `prepare_*` build `data/processed/`, `run_*` are the analyses, `verify_*` regression gates, `plot_*` the figures, and `make_paper.jl` rebuilds the paper. `archive/` holds closed experiments the paper does not use; a comment that still says `scripts/<name>` for one of them means `scripts/archive/<name>`. |
 | `test/` | `julia --project=. -e 'using Pkg; Pkg.test()'` |
 | `data/` | Research inputs (gitignored): `raw/`, `processed/`, and a few older files at the top level. |
 | `output/` | Every program result, one folder per run, with its provenance (gitignored). |
@@ -30,7 +30,6 @@ precipitation against rain gauges.
 | `reports/Interim_results/` | (Gitignored.) Interim Typst reports for the advisor; the plot scripts refresh their figures and tables. |
 | `reports/NOWAY/` | (Gitignored.) Two Typst notes on FY4B in the benchmark: the workflow, and why it scored worst. |
 | `reference_code/` | Git submodule with the earlier code this project grew from; kept for reference, never loaded. |
-| `assets/` | Static images. |
 
 ## Reproduce the paper
 

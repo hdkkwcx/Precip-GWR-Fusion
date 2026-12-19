@@ -4,7 +4,7 @@
 # (FY4B_QM in the merges and the agreement bands) on the cells both runs score. Fits nothing: it
 # reads the two runs' output files.
 #
-#   julia --project=. scripts/compare_fy4b_in_fusion.jl
+#   julia --project=. scripts/archive/compare_fy4b_in_fusion.jl
 #
 # The two runs:
 # - without FY4B, the paper's `benchmark` step:
@@ -38,7 +38,7 @@
 #
 # Writes output/fy4b_in_fusion_comparison/: paired.csv, provenance.csv.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap")
 
 using CSV, Printf, Statistics

@@ -4,8 +4,8 @@
 # ERA5-Land humidity, `HumidityGate`) against FY4B_QM in one benchmark run. Fits nothing: it reads the
 # runs' output files. ERA5-Land is reanalysis, so a kept gate is "FY4B + reanalysis".
 #
-#   julia --project=. scripts/compare_fy4b_humidity_gate.jl          # the full runs
-#   julia --project=. scripts/compare_fy4b_humidity_gate.jl smoke    # the smoke runs, to test this
+#   julia --project=. scripts/archive/compare_fy4b_humidity_gate.jl          # the full runs
+#   julia --project=. scripts/archive/compare_fy4b_humidity_gate.jl smoke    # the smoke runs, to test this
 #
 # The runs:
 # - the paper's `fy4b_benchmark` step (base):
@@ -41,7 +41,7 @@
 # Writes output/fy4b_humidity_gate_comparison/ (`_smoke` for the smoke runs): paired.csv, cuts.csv (the
 # run's chosen cuts), rule.csv and provenance.csv.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap", "TimeBlockFolds")
 
 using CSV, Printf, Statistics

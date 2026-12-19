@@ -24,9 +24,9 @@ The user stopped it after the screen on 2026-11-01, and asked for the benchmark 
   - `src/models/SatelliteTwoStage.jl`, without machine learning at the user's request: per fold,
     on training gauges, it counts P(wet) and the wet amount per context class. The classes are
     intensity, rain nearby, and rain at t±1.
-  - `scripts/screen_fy4b_two_stage.jl` scores it on held-out raw FY4B.
+  - `scripts/archive/screen_fy4b_two_stage.jl` scores it on held-out raw FY4B.
   - `--fy4b-twostage` puts P × amount in the benchmark as a further anchor, `FY4B_TS_E`, after every
-    other product and out of the fusion. `scripts/compare_fy4b_two_stage_benchmark.jl` scores it
+    other product and out of the fusion. `scripts/archive/compare_fy4b_two_stage_benchmark.jl` scores it
     against `FY4B_QM`, by a rule fixed before the run.
 - **Results:**
   - P × amount raises r from 0.247 to 0.290 and cuts RMSE by 13%, but it never reaches 8 mm/h.

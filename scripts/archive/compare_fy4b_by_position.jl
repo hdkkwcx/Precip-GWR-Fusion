@@ -4,7 +4,7 @@
 # GPM_uncal's same fields as the yardstick for each year's weather. Fits nothing: it reads the
 # run's out-of-fold files.
 #
-#   julia --project=. scripts/compare_fy4b_by_position.jl
+#   julia --project=. scripts/archive/compare_fy4b_by_position.jl
 #
 # The run is the 2026-10-31 qmfusion run:
 #
@@ -58,7 +58,7 @@
 # out-of-fold tables' hours equal the grid's, and FY4B_QM's `raw` scored on its own mask reproduces
 # the run's metrics_pooled.csv RMSE.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap", "SatelliteCalibration",
     "SatelliteTemporalEvaluation")
 

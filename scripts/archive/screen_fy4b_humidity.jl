@@ -5,7 +5,7 @@
 # downstream (MGWR, the blend) is refitted. ERA5-Land is reanalysis, not FY4B, so anything kept is
 # "FY4B + reanalysis" and could not run in real time.
 #
-#   julia --project=. scripts/screen_fy4b_humidity.jl
+#   julia --project=. scripts/archive/screen_fy4b_humidity.jl
 #
 # It reuses the benchmark's grid, folds and per-fold FY4B_QM, exactly as `screen_fy4b_clt.jl` does,
 # with the same guard: the held-out FY4B_QM built here must equal the 2026-10-31 run's `oof_raw.csv`
@@ -40,7 +40,7 @@
 # paired.csv, strata.csv, gross_effect.csv (the error-budget's gross false-rain hours), rule.csv and
 # provenance.csv.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("DayBlockBootstrap", "RunProvenance", "TableIO", "ERA5VariableSelection",
     "ERA5LandProcessing", "SatelliteCalibration", "SatelliteTemporalEvaluation")
 

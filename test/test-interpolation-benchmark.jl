@@ -2114,7 +2114,7 @@ end
 
         # `fy4b_qm_rh_gate` gates FY4B_QM with the joint covariates' humidity, so it needs both. The
         # run itself needs ERA5 files, so its rows are checked against the paper run instead
-        # (`scripts/compare_fy4b_humidity_gate.jl`).
+        # (`scripts/archive/compare_fy4b_humidity_gate.jl`).
         refuse_gate(; kwargs...) = @test_throws "fy4b_qm_rh_gate" _validate_benchmark_config(
             InterpolationBenchmarkConfig(; mger=out_cfg(outdir_out).mger, fy4b_qm_rh_gate=true,
                 kwargs...), n_station)

@@ -4,8 +4,8 @@
 # of rain times the mean wet amount of each hour's context class, `SatelliteTwoStage`) against FY4B_QM
 # and plain FY4B in one benchmark run. Fits nothing: it reads the runs' output files.
 #
-#   julia --project=. scripts/compare_fy4b_two_stage_benchmark.jl          # the full runs
-#   julia --project=. scripts/compare_fy4b_two_stage_benchmark.jl smoke    # the smoke runs, to test this
+#   julia --project=. scripts/archive/compare_fy4b_two_stage_benchmark.jl          # the full runs
+#   julia --project=. scripts/archive/compare_fy4b_two_stage_benchmark.jl smoke    # the smoke runs, to test this
 #
 # The runs:
 # - the paper's `benchmark` step (base):
@@ -15,7 +15,7 @@
 # - the same with --fy4b-twostage, which appends FY4B_TS_E and leaves the rest alone.
 # Both directories come from `benchmark_config`, so the names cannot drift.
 #
-# The screen (`scripts/screen_fy4b_two_stage.jl`) scored this series before any gauge correction:
+# The screen (`scripts/archive/screen_fy4b_two_stage.jl`) scored this series before any gauge correction:
 # against FY4B_QM its RMSE is 13% lower, it never reaches 8 mm/h, and its gain in r goes once weeks
 # are held out. Neither FY4B_TS_E nor this run's FY4B_QM is held out in time, so the pair is like for
 # like, on hours whose weeks both have seen.
@@ -50,7 +50,7 @@
 # Writes output/fy4b_two_stage_benchmark_comparison/ (`_smoke` for the smoke runs): paired.csv,
 # rule.csv and provenance.csv.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap", "TimeBlockFolds")
 
 using CSV, Printf, Statistics

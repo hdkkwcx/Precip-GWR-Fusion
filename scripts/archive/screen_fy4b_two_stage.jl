@@ -5,7 +5,7 @@
 # gauges. A screen, not a result: no GWR is fitted and nothing downstream (MGWR, the blend) is
 # scored, so it runs in minutes.
 #
-#   julia --project=. scripts/screen_fy4b_two_stage.jl
+#   julia --project=. scripts/archive/screen_fy4b_two_stage.jl
 #
 # It reuses the benchmark's own grid, folds and per-fold FY4B_QM: `benchmark_config` with the flags
 # of the 2026-10-31 run (`--with-fy4b --fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv
@@ -28,7 +28,7 @@
 # - context_tables.csv: every fold's counts per cell and class, for TS_E and TS_O;
 # - provenance.csv.
 #
-#   julia --project=. scripts/screen_fy4b_two_stage.jl --crossed
+#   julia --project=. scripts/archive/screen_fy4b_two_stage.jl --crossed
 #
 # `--crossed` holds out weeks as well as gauges, as `check_fy4b_qm_time_holdout.jl` does for FY4B_QM,
 # and writes to output/fy4b_two_stage_screen_crossed/. Why: that check found FY4B_QM's raw r gain
@@ -49,7 +49,7 @@
 #    lower end of their 95% interval above 0; otherwise it does not survive.
 # What the context adds crossed (TS_E_x against TS_I_x) is reported. Also writes reading.csv.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("SatelliteTwoStage", "RunProvenance", "TableIO", "SatelliteCalibration",
     "SatelliteTemporalEvaluation", "TimeBlockFolds")
 
