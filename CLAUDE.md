@@ -13,9 +13,9 @@ directory name.
 ## Data safety
 
 `data/`, `output/` and `reports/` are gitignored, so git commands that reach ignored files reach the
-dataset and the paper, which git no longer keeps a copy of.
-**Never run `git clean -x` or `git stash --all`**: `git clean -xfd` deletes all of `data/` and
-`reports/` outright, and `git stash --all` strips them off disk. Use `git clean -fd` (no `-x`) or
+dataset, the run results and the paper, and git cannot restore their current contents.
+**Never run `git clean -x` or `git stash --all`**: `git clean -xfd` deletes all of `data/`, `output/`
+and `reports/` outright, and `git stash --all` strips them off disk. Use `git clean -fd` (no `-x`) or
 `git stash -u` instead; `git clean -xdn` is a dry run and is fine.
 
 `.claude/settings.json` denies `Edit`/`Write` into `data/` — results go to `output/`.
@@ -96,9 +96,9 @@ Three loading disciplines:
 
 1. **`core/`** files define no module of their own. `src/MixedGWR.jl` `include`s them, and they
    are reached via `using MixedGWR`. Never `include` them from anywhere else.
-2. **Standalone modules** (every other `PascalCase.jl` in `sources/`, `selection/`, `models/`,
-   `benchmark/`, `mger/`, `util/`) each define their own `module X`, and are loaded only through
-   `load_standalone_modules`.
+2. **Standalone modules** (every `PascalCase.jl` in `sources/`, `selection/`, `models/`,
+   `benchmark/`, `mger/`, `util/`, except `MGERPipeline.jl` and the `InterpolationBenchmark*.jl`
+   files) each define their own `module X`, and are loaded only through `load_standalone_modules`.
 3. **`MGERPipeline.jl` and `InterpolationBenchmark.jl` are not modules.** They are top-level
    fragments evaluated into `Main` by `load_pipeline`, after `using MixedGWR`. Each one includes
    its own fragment files, which share one namespace, so include order only needs to put shared

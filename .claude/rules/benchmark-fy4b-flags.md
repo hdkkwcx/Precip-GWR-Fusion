@@ -14,8 +14,7 @@ paths:
 
 # Interpolation benchmark invariants: the per-flag details
 
-Moved out of `CLAUDE.md`, which keeps the summary. Every FY4B try is listed in
-`Projects_Pending_Handover/fy4b_tries.md`.
+Every FY4B try is listed in `Projects_Pending_Handover/fy4b_tries.md`.
 
 `scripts/trace_fy4b_process.jl` traces FY4B from the raw files to the paper's numbers, checked; then
 `scripts/plot_fy4b_process.py` draws the page (`list_fy4b_raw_files.jl` first lists the raw drive),
