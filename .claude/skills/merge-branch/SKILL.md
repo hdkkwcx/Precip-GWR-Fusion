@@ -9,7 +9,7 @@ Stop and report, rather than work around it, whenever a check below fails.
 
 1. **Preconditions.** The current branch is not `master`, and `git status --short` is empty.
    Do not stash to make it empty (and never `git stash --all` or `git clean -x`: they reach the
-   gitignored `data/` - see CLAUDE.md).
+   gitignored `data/`, `output/` and `reports/` - see CLAUDE.md).
 2. **Origin has not moved.** `git fetch -q origin`, then
    `git rev-list --left-right --count origin/master...master` must start with `0`. If origin is
    ahead, stop and ask; never rebase, reset or force-push to get past it.

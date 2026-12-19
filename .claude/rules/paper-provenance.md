@@ -10,7 +10,7 @@ paths:
 
 # Paper provenance
 
-Moved out of `CLAUDE.md`, which keeps a one-line pointer. `/paper-check` is the read-only check.
+`/paper-check` is the read-only check.
 
 - A script whose outputs reach the paper records its provenance: `start_provenance` first thing in
   `main` (git state, Julia version, `Manifest.toml`, thread counts and CPU, a SHA-256 for every
