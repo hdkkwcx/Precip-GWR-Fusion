@@ -12,13 +12,22 @@ directory name.
 
 ## Data safety
 
-`data/`, `output/` and `reports/` are gitignored, so git commands that reach ignored files reach the
-dataset, the run results and the paper, and git cannot restore their current contents.
+`data/`, `output/` and `reports/` (when present, see below) are gitignored, so git commands that reach
+ignored files reach the dataset and the run results, and git cannot restore their current contents.
 **Never run `git clean -x` or `git stash --all`**: `git clean -xfd` deletes all of `data/`, `output/`
 and `reports/` outright, and `git stash --all` strips them off disk. Use `git clean -fd` (no `-x`) or
 `git stash -u` instead; `git clean -xdn` is a dry run and is fine.
 
 `.claude/settings.json` denies `Edit`/`Write` into `data/` — results go to `output/`.
+
+## `reports/` was removed
+
+The user deleted `reports/` (the draft paper, the interim reports and two notes) on 2026-12-19. Until it is
+restored (README.md, "Reproduce the paper"), `make_paper.jl`, `check_paper_provenance.py`,
+`export_paper_numbers.py`, `trace_fy4b_process.jl`, `plot_fy4b_process.py` and `/paper-check` stop with a
+missing file. That is expected, not a bug: do not restore the folder unless asked. The scripts stay for a
+future paper, and every `reports/` path below means the restored folder. `export_paper_numbers.py` and the
+plot scripts that copy into `reports/Interim_results/` create their folder again when run.
 
 ## Commands
 
@@ -27,8 +36,8 @@ julia --project=. -e 'using Pkg; Pkg.instantiate()'   # resolve dependencies
 julia --project=. -e 'using Pkg; Pkg.test()'          # full suite (test/runtests.jl)
 julia --project=. test/test-study-area.jl             # one file; each is self-contained
 julia --project=. scripts/run_mger_smoke_202206.jl    # scripts/run_*.jl, verify_*.jl are the entry points
-julia --project=. scripts/make_paper.jl               # paper status; --run rebuilds what is stale (see its header)
-julia --project=. scripts/trace_fy4b_process.jl       # FY4B from raw files to the paper's numbers, checked
+julia --project=. scripts/make_paper.jl               # paper status; --run rebuilds what is stale (needs reports/)
+julia --project=. scripts/trace_fy4b_process.jl       # FY4B from raw files to the paper's numbers (needs reports/)
 ```
 
 One-time setup for the paper workflow:
@@ -36,7 +45,7 @@ One-time setup for the paper workflow:
 ```sh
 python3.13 -m venv ~/.venvs/mixedgwr-plot && ~/.venvs/mixedgwr-plot/bin/pip install -r scripts/requirements-plot.txt
 export MIXEDGWR_PYTHON=~/.venvs/mixedgwr-plot/bin/python  # make_paper.jl draws the figures with it (in ~/.zshrc)
-ln -s ../../scripts/hooks/pre-commit .git/hooks/pre-commit # idle while reports/ is gitignored: run /paper-check instead
+ln -s ../../scripts/hooks/pre-commit .git/hooks/pre-commit # idle while reports/ is gitignored
 ```
 
 That venv redraws the paper's figures byte for byte (checked on Fig. 4). `/paper-check` and
@@ -154,8 +163,9 @@ using Main.BenchmarkDiagnostics
   `BENCHMARK_RUNS`.
 - Every flag's details (FY4B_QM and its options, the fusion variants, `--matched-products`, the
   final run's two configurations) are in `.claude/rules/benchmark-fy4b-flags.md`, which loads when a
-  benchmark or FY4B file is opened. Every FY4B try is listed in `reports/paper/fy4b_tries.csv`, in
-  words only; the numbers and commits are in the removed register, `git show 11e1d61:Projects_Pending_Handover/fy4b_tries.md`.
+  benchmark or FY4B file is opened. Every FY4B try is listed, in words
+  only, in `git show 529c9c9^:paper/fy4b_tries.csv`; the numbers and commits are in the removed register,
+  `git show 11e1d61:Projects_Pending_Handover/fy4b_tries.md`.
 
 ## Working rules
 
@@ -164,8 +174,8 @@ using Main.BenchmarkDiagnostics
 - `src/` takes data and configuration as parameters and never reads fixed local absolute paths.
 - Directories: `data/raw/` holds raw data (do not modify), `data/processed/` holds cleaned or
   matched data, `output/` holds all program results (never write results back to `data/`),
-  and `reports/` holds the paper (`reports/paper/`) and every written report (gitignored). Never create
-  scratch scripts, data or images in the repo root.
+  and a paper (`reports/paper/`) or written report goes in `reports/` (gitignored). Never create scratch
+  scripts, data or images in the repo root.
 - `scripts/gee/` holds the Earth Engine exports, and `scripts/archive/` the closed experiments the paper
   does not use. Never move a script that `reports/paper/sources.toml` runs: its recorded path is compared
   with the step's command, so the result would show as CHANGED. Comments in `src/` and the paper's scripts
