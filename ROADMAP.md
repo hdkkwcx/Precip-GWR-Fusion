@@ -138,7 +138,7 @@ MERGED_OLS only. The agreement bands would keep plain FY4B.
 
 ## Later
 
-- **Paper write-up of the FY4B work:**
+- **Paper write-up of the FY4B work** (needs `reports/`, removed on 2026-12-19; README.md restores it):
   - a comparison script with provenance, replacing the scratch `output/archive/fy4b_tries/fy4b_partB_analysis/paired.jl`;
   - a `[[step]]` plus `[[table]]` blocks in `reports/paper/sources.toml`;
   - RQ2 on the rebuilt FY4B, which needs a `--fy4b-file` option in

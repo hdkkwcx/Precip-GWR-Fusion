@@ -10,6 +10,9 @@ paths:
 
 # Paper provenance
 
+`reports/` was removed on 2026-12-19. What follows about `reports/paper/` applies once it is restored
+(README.md, "Reproduce the paper") or a new paper starts there; scripts record provenance either way.
+
 `/paper-check` is the read-only check.
 
 - A script whose outputs reach the paper records its provenance: `start_provenance` first thing in

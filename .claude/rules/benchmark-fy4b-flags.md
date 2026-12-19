@@ -14,13 +14,14 @@ paths:
 
 # Interpolation benchmark invariants: the per-flag details
 
-Every FY4B try is listed in `reports/paper/fy4b_tries.csv`, in words only. The numbers and commits are
-in the removed register: `git show 11e1d61:Projects_Pending_Handover/fy4b_tries.md`.
+Every FY4B try is listed, in words only, in `git show 529c9c9^:paper/fy4b_tries.csv` (`reports/` was
+removed on 2026-12-19). The numbers and commits are in the removed register:
+`git show 11e1d61:Projects_Pending_Handover/fy4b_tries.md`.
 
 `scripts/trace_fy4b_process.jl` traces FY4B from the raw files to the paper's numbers, checked; then
 `scripts/plot_fy4b_process.py` draws the page (`list_fy4b_raw_files.jl` first lists the raw drive),
 and `scripts/plot_fy4b_methods.py` the page of formulas, each checked by
-`test/test-fy4b-methods-formulas.jl`.
+`test/test-fy4b-methods-formulas.jl`. The first two need `reports/paper/` restored (README.md).
 
 - Opt-in flags (`--satellite-wet-blend`, `--blend-axis`, `--blend-dry-band`, `--fused-anchor`,
   `--fused-anchor-lagnbr`, `--stacked-blend`, `--fy4b-qm`) add methods or products without moving

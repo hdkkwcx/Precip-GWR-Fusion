@@ -26,14 +26,19 @@ precipitation against rain gauges.
 | `test/` | `julia --project=. -e 'using Pkg; Pkg.test()'` |
 | `data/` | Research inputs (gitignored): `raw/`, `processed/`, and a few older files at the top level. |
 | `output/` | Every program result, one folder per run, with its provenance (gitignored). |
-| `reports/paper/` | (Gitignored.) The manuscript `paper_plan.typ`, its figures and cited numbers, and `sources.toml`, which says where each comes from. |
-| `reports/Interim_results/` | (Gitignored.) Interim Typst reports for the advisor; the plot scripts refresh their figures and tables. |
-| `reports/NOWAY/` | (Gitignored.) Two Typst notes on FY4B in the benchmark: the workflow, and why it scored worst. |
+| `reports/` | Removed on 2026-12-19, and gitignored. It held the draft paper (`paper/`), the interim reports (`Interim_results/`) and two FY4B notes (`NOWAY/`); see below to restore it. |
 | `reference_code/` | Git submodule with the earlier code this project grew from; kept for reference, never loaded. |
 
 ## Reproduce the paper
 
-`reports/` is gitignored, so a fresh clone has no `reports/paper/` and these commands need a copy of it.
+The draft paper was removed on 2026-12-19, so restore it before using the commands below. Git last held it
+at `529c9c9^`, at the top level; the newest `sources.toml` was saved outside the repository.
+
+```sh
+mkdir -p reports && git archive 529c9c9^ paper | tar -x -C reports   # likewise Interim_results, NOWAY
+cp ~/Documents/GGGG_reports_keep/sources.toml reports/paper/
+"$MIXEDGWR_PYTHON" scripts/export_paper_numbers.py                   # then check_paper_provenance.py passes
+```
 
 ```sh
 julia --project=. scripts/make_paper.jl                # what is reused, what would rerun (changes nothing)
