@@ -164,8 +164,12 @@ using Main.BenchmarkDiagnostics
 - `src/` takes data and configuration as parameters and never reads fixed local absolute paths.
 - Directories: `data/raw/` holds raw data (do not modify), `data/processed/` holds cleaned or
   matched data, `output/` holds all program results (never write results back to `data/`),
-  `reports/` holds the paper (`reports/paper/`) and every written report (gitignored), and `assets/` holds
-  images and diagrams. Never create scratch scripts, data or images in the repo root.
+  and `reports/` holds the paper (`reports/paper/`) and every written report (gitignored). Never create
+  scratch scripts, data or images in the repo root.
+- `scripts/gee/` holds the Earth Engine exports, and `scripts/archive/` the closed experiments the paper
+  does not use. Never move a script that `reports/paper/sources.toml` runs: its recorded path is compared
+  with the step's command, so the result would show as CHANGED. Comments in `src/` and the paper's scripts
+  still name archived scripts as `scripts/<name>`, because editing those files flags paper steps too.
 - `output/`'s top level holds only what the paper or a live script uses; `output/README.md` lists it.
   A log goes in `output/logs/`, and a closed experiment's folder in `output/archive/` (scripts still
   look at the top level, so move it back to rerun one: `output/archive/MOVED.csv`). Never rename or

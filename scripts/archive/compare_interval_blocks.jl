@@ -6,7 +6,7 @@
 # blocks, from the same stored predictions, and lists every verdict that changes. A check: no paper
 # text or number changes.
 #
-#   julia --project=. scripts/compare_interval_blocks.jl
+#   julia --project=. scripts/archive/compare_interval_blocks.jl
 #
 # It reads the published (day-block) files and the same files written with `--block-days N` (the
 # `_block{N}d` folders) by these, in order:
@@ -40,7 +40,7 @@
 # verdicts per block length, whether the paper cites it, and how much its interval widens),
 # summary.csv (per family) and provenance.csv.
 
-const ROOT = normpath(joinpath(@__DIR__, ".."))
+const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 
 using CSV, DataFrames, Printf, Statistics
 

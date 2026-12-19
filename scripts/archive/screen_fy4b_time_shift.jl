@@ -4,7 +4,7 @@
 # than FY4B at t? It reads the rebuilt FY4B series (w3, before any shift or quantile map), the
 # gauges and GPM_uncal on the qmfusion run's grid, and fits nothing but the choice of k.
 #
-#   julia --project=. scripts/screen_fy4b_time_shift.jl
+#   julia --project=. scripts/archive/screen_fy4b_time_shift.jl
 #
 # Hours are hour-ending Beijing labels on both sides (`FY4BPreprocessing.aligned_hour_end`), so a
 # lag found here is in the data, not in the labels. k > 0 means FY4B's later hour; k runs over
@@ -29,7 +29,7 @@
 # held-out r rises with an interval above 0, CSI at 0.1 and 2 mm/h is not worse beyond its interval,
 # and GPM_uncal's best k over all hours is 0.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap", "SatelliteCalibration",
     "SatelliteTemporalEvaluation")
 

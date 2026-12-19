@@ -42,29 +42,29 @@ and `scripts/plot_fy4b_methods.py` the page of formulas, each checked by
   (`_qmfusion`) feeds each fold's `FY4B_QM` to the fused anchors and the agreement bands instead
   of the plain FY4B, so `MERGED_*` and every blend row move; the real products' raw and
   unblended rows do not. With `--fy4b-qm-crossed` as well, the fusion fits gauge-hours that never
-  shaped the correction at that hour; `scripts/compare_fy4b_fusion_same_hours.jl --crossed`
+  shaped the correction at that hour; `scripts/archive/compare_fy4b_fusion_same_hours.jl --crossed`
   compares that run against the paper run.
 - A product's position in the run's product list sets its covariate-selection seed (`run_seed` in
   `InterpolationBenchmarkFold.jl`), so adding or removing a product moves the other products'
   selection. Runs are only directly comparable on the same product list. `--fy4b-out-of-fusion`
   (`_fy4bnofusion`, with `--with-fy4b`) keeps FY4B in the list and on the common hours but out of
   the fused anchors and the agreement bands, so it differs from `--fy4b-qm-fusion` in the fusion
-  alone; `scripts/compare_fy4b_fusion_same_hours.jl` compares the two.
+  alone; `scripts/archive/compare_fy4b_fusion_same_hours.jl` compares the two.
 - `--fy4b-qm-rh-gate` (`_qmrhgate`, with `--fy4b-qm`) appends `FY4B_QM_RH`: each fold's `FY4B_QM`
   set to 0 where ERA5-Land humidity is too low (`HumidityGate`), with the cut cross-fitted over
   gauges and 7-day time folds. Appended last and kept out of the fusion, so no other row moves. It
   needs the joint covariates' ERA5, which the end-to-end test cannot load, so
-  `scripts/compare_fy4b_humidity_gate.jl` checks that against the paper run cell by cell instead.
+  `scripts/archive/compare_fy4b_humidity_gate.jl` checks that against the paper run cell by cell instead.
 - `--fy4b-twostage` (`_fy4btwostage`, with `--fy4b-qm`) appends `FY4B_TS_E`: FY4B's two-stage series,
   the chance of rain times the mean wet amount of each hour's context class, counted per fold on
   training stations (`SatelliteTwoStage`). Appended after `FY4B_QM_RH` and kept out of the fusion, so
   no other row moves; the end-to-end test asserts it, and
-  `scripts/compare_fy4b_two_stage_benchmark.jl` checks it against the paper run cell by cell. Its
+  `scripts/archive/compare_fy4b_two_stage_benchmark.jl` checks it against the paper run cell by cell. Its
   tables are not held out in time, so it is refused with `--fy4b-qm-crossed`.
 - `--fy4b-confirm-fusion` (`_fy4bconfirm`, with `--with-fy4b`) feeds the fused anchors and the
   agreement bands a FY4B kept only where GPM or GSMaP also calls the cell wet, and 0 where FY4B is
   wet alone (`SatelliteFusion.confirmed_by_others`). It reads no gauge and fits nothing, so only
-  `MERGED_*` and the agreement blends move. `scripts/compare_fy4b_fusion_same_hours.jl --confirmed`
+  `MERGED_*` and the agreement blends move. `scripts/archive/compare_fy4b_fusion_same_hours.jl --confirmed`
   judges it against the paper run by the last FY4B try's stricter rule.
 - By default the CLI scores uncalibrated IMERG (`GPM_uncal`, output suffix `_gpmuncal`).
   `--gpm-cal` scores calibrated `GPM` instead. `benchmark_config`'s `gpm_uncal` keyword defaults

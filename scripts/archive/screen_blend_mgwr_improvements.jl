@@ -3,8 +3,8 @@
 # Can blend_mgwr on MERGED_OLS_LAGNBR be improved by a better combiner over predictions the benchmark
 # already made? A screen, not a result: it fits no GWR and reruns nothing.
 #
-#   julia -t 4 --project=. scripts/screen_blend_mgwr_improvements.jl
-#   julia -t 4 --project=. scripts/screen_blend_mgwr_improvements.jl <benchmark_output_dir>
+#   julia -t 4 --project=. scripts/archive/screen_blend_mgwr_improvements.jl
+#   julia -t 4 --project=. scripts/archive/screen_blend_mgwr_improvements.jl <benchmark_output_dir>
 #
 # Reads the stored out-of-fold predictions of a finished `--fused-anchor-lagnbr` run and, per scheme,
 # refits each candidate combiner leave-one-fold-out: weights are fitted on the other folds' cells and
@@ -16,7 +16,7 @@
 #
 # Writes `candidates.csv` and `weights.csv` to output/blend_mgwr_screen/.
 
-const ROOT = normpath(joinpath(@__DIR__, ".."))
+const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 
 using MixedGWR
 using CSV, DataFrames, Dates, LinearAlgebra, Random, Statistics

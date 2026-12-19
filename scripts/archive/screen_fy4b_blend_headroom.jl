@@ -5,7 +5,7 @@
 # is refitted. It reads the out-of-fold (OOF) predictions of the 2026-10-31 qmfusion run and runs
 # in minutes.
 #
-#   julia --project=. scripts/screen_fy4b_blend_headroom.jl
+#   julia --project=. scripts/archive/screen_fy4b_blend_headroom.jl
 #
 # The run is `benchmark_config` with `--with-fy4b --fy4b-file output/fy4b_rebuild_2022_2024/
 # fy4b_w3_h0.csv --fy4b-qm --fy4b-qm-adaptive --fy4b-qm-fusion` (IMERG Uncal, agreement blend).
@@ -41,7 +41,7 @@
 # series at once. The interval is on the change in RMSE, bias, |bias|, and CSI, FBI and |FBI − 1|
 # at 8 mm/h.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("SatelliteCalibration", "RunProvenance", "TableIO", "DayBlockBootstrap")
 
 using CSV, Printf, Random, Statistics

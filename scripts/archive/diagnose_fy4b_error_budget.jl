@@ -5,7 +5,7 @@
 # no decision rule. The gross-hour thresholds were chosen after a first look at these data, so
 # gross_summary.csv also gives them under other thresholds.
 #
-#   julia --project=. scripts/diagnose_fy4b_error_budget.jl
+#   julia --project=. scripts/archive/diagnose_fy4b_error_budget.jl
 #
 # The run is the paper's `fy4b_benchmark` step, as in `compare_fy4b_quality.jl`.
 #
@@ -35,7 +35,7 @@
 # Checks; the script errors if one fails: the run exists, the parts of the budget sum to the squared
 # error, and FY4B_QM against FY4B on their shared mask reproduces output/fy4b_quality/paired.csv.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap", "SatelliteCalibration",
     "SatelliteTemporalEvaluation")
 

@@ -3,7 +3,7 @@
 # Score the dry-band blends of a `--blend-dry-band` run against the agreement blend they extend,
 # and check that the run moved nothing else. Fits nothing: it reads the two runs' output files.
 #
-#   julia --project=. scripts/compare_blend_dry_band.jl
+#   julia --project=. scripts/archive/compare_blend_dry_band.jl
 #
 # The run is the 2026-10-31 qmfusion run's command plus --blend-dry-band:
 #
@@ -36,7 +36,7 @@
 # - dry_weights.csv: the dry band's weight per scheme, product, fold and axis, `mgwr` source.
 # - provenance.csv.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap")
 
 using CSV, Printf, Statistics

@@ -4,8 +4,8 @@
 # the merges and the agreement bands) against the out-of-fusion run (FY4B scored, in neither). Fits
 # nothing: it reads the two runs' output files.
 #
-#   julia --project=. scripts/compare_fy4b_fusion_same_hours.jl          # the full runs
-#   julia --project=. scripts/compare_fy4b_fusion_same_hours.jl smoke    # the smoke runs, to test this
+#   julia --project=. scripts/archive/compare_fy4b_fusion_same_hours.jl          # the full runs
+#   julia --project=. scripts/archive/compare_fy4b_fusion_same_hours.jl smoke    # the smoke runs, to test this
 #
 # Why not `compare_fy4b_in_fusion.jl`, which stays as the record of the first check: that one set the
 # qmfusion run against the paper run, and those differ in their hours, and so their tuning samples,
@@ -55,8 +55,8 @@
 # `--crossed` compares another pair: corrected FY4B fitted out of time and fed to the fusion
 # (candidate) against the paper run, plain FY4B in the fusion (baseline). Same product list, hours
 # and seeds:
-#     julia --project=. scripts/compare_fy4b_fusion_same_hours.jl --crossed          # full runs
-#     julia --project=. scripts/compare_fy4b_fusion_same_hours.jl smoke --crossed    # smoke runs
+#     julia --project=. scripts/archive/compare_fy4b_fusion_same_hours.jl --crossed          # full runs
+#     julia --project=. scripts/archive/compare_fy4b_fusion_same_hours.jl smoke --crossed    # smoke runs
 # - the candidate is the paper's `benchmark` step plus --fy4b-qm-crossed --fy4b-qm-fusion. Each
 #   7-day time fold's FY4B_QM is fitted on the other time folds' training gauges, so the gauges the
 #   fusion fits at an hour never shaped the correction it uses at that hour;
@@ -79,8 +79,8 @@
 #
 # `--confirmed` compares the last FY4B try: confirmed FY4B in the fusion (candidate) against the
 # paper run, plain FY4B in it (baseline). Same product list, hours and seeds:
-#     julia --project=. scripts/compare_fy4b_fusion_same_hours.jl --confirmed          # full runs
-#     julia --project=. scripts/compare_fy4b_fusion_same_hours.jl smoke --confirmed    # smoke runs
+#     julia --project=. scripts/archive/compare_fy4b_fusion_same_hours.jl --confirmed          # full runs
+#     julia --project=. scripts/archive/compare_fy4b_fusion_same_hours.jl smoke --confirmed    # smoke runs
 # - the candidate is the paper's `benchmark` step plus --fy4b-confirm-fusion. The merges and the
 #   agreement bands take FY4B only where GPM_uncal or GSMaP also calls the cell wet, and 0 where
 #   FY4B is wet alone (`SatelliteFusion.confirmed_by_others`). It reads no gauge and fits nothing;
@@ -112,7 +112,7 @@
 #   cells that confirmation sets to 0;
 # - ols_weights.csv: MERGED_OLS's mean coefficients in both runs.
 
-include(joinpath(@__DIR__, "run_interpolation_benchmark.jl"))
+include(joinpath(@__DIR__, "..", "run_interpolation_benchmark.jl"))
 load_standalone_modules("RunProvenance", "TableIO", "DayBlockBootstrap", "TimeBlockFolds")
 
 using CSV, Printf, Random, Statistics
