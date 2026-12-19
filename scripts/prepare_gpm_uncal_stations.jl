@@ -28,7 +28,7 @@ const DEFAULT_OUTDIR = joinpath(ROOT, "output", "gpm_imerg_uncal_stations_2022_2
 function main(args=ARGS)
     outdir = isempty(args) ? DEFAULT_OUTDIR : abspath(args[1])
     # The raw grid (52,608 files) is not hashed: its folder and request are documented in
-    # paper/sources.toml, and the series is checked against the prepared file it feeds.
+    # reports/paper/sources.toml, and the series is checked against the prepared file it feeds.
     provenance = start_provenance(ROOT, outdir; inputs=[STATION_META])
     stations = CSV.read(STATION_META, DataFrame; types=Dict(:station_id => String))
     outside = write_imerg_uncal_months(RAW_DIR, stations, outdir)

@@ -1,5 +1,8 @@
 # Handover: FY4B quality work (raw data coming via the Samsung T9)
 
+**Paths (2026-12-19):** `paper/`, `Interim_results/` and `NOWAY/` are now under `reports/`; this log keeps the
+paths as they were.
+
 **Date:** 2026-11-16 · **State:** the FY4B work is merged (`805bad6`); two-stage counting tables
 screened on raw FY4B and stopped there by the user's decision (§0), so `FY4B_QM` stays the FY4B
 quality step. A blend screen and a nested run of two dry-band blends found nothing that clears

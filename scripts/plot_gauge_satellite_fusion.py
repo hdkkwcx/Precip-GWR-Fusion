@@ -2,7 +2,7 @@
 
 Reads the CSVs written by `scripts/run_gauge_satellite_fusion.jl` and writes PNG (300 dpi) and PDF figures
 to `output/gauge_satellite_fusion/figures/`, then copies the figures and a set of rounded report tables
-into `Interim_results/` so the Typst report compiles from that folder alone:
+into `reports/Interim_results/` so the Typst report compiles from that folder alone:
 
     "$MIXEDGWR_PYTHON" scripts/plot_gauge_satellite_fusion.py
     "$MIXEDGWR_PYTHON" scripts/plot_gauge_satellite_fusion.py --gpm-gsmap
@@ -11,12 +11,12 @@ The plotting environment is pinned in `scripts/requirements-plot.txt`
 (`pip install -r scripts/requirements-plot.txt`); `plot_provenance.csv` beside the figures records it.
 
 `--gpm-gsmap` keeps only the GPM, GSMaP and OLS-merged anchors (FY4B's OLS weight is ~0.03, while it is a
-third of the equal-weight merge), writes to `figures_gpm_gsmap/`, and copies nothing into `Interim_results/`.
+third of the equal-weight merge), writes to `figures_gpm_gsmap/`, and copies nothing into `reports/Interim_results/`.
 
 A report on a run that scored uncalibrated IMERG (`GPM_uncal`, from `output/gauge_satellite_fusion_gpmuncal/`)
-draws that product in GPM's place and also copies nothing into `Interim_results/`, which reports the
+draws that product in GPM's place and also copies nothing into `reports/Interim_results/`, which reports the
 calibrated run. A report on a run without FY4B (`output/gauge_satellite_fusion_nofy4b*/`) drops the FY4B
-anchor and merge weight, and likewise copies nothing into `Interim_results/`.
+anchor and merge weight, and likewise copies nothing into `reports/Interim_results/`.
 
 Colour carries one job per figure. Anchors (FY4B, GPM, GSMaP and the two merges) sit on axes, never on
 colour, so the five of them never compete for categorical slots. Where colour marks how much the gauges
@@ -54,7 +54,7 @@ FIG_DIR = RUN_DIR / ("figures_gpm_gsmap" if GPM_GSMAP_ONLY else "figures")
 # A report written with `--block-days N` (folder suffix `_block<N>d`) resamples N-day blocks.
 _BLOCK = re.search(r"_block(\d+)d$", RUN_DIR.name)
 BLOCK_LABEL = f"{_BLOCK.group(1)}-day-block" if _BLOCK else "day-block"
-REPORT_DIR = Path(ARGS[1]) if len(ARGS) > 1 else ROOT / "Interim_results"
+REPORT_DIR = Path(ARGS[1]) if len(ARGS) > 1 else ROOT / "reports" / "Interim_results"
 
 
 def _products() -> set[str]:

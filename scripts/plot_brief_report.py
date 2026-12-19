@@ -1,4 +1,4 @@
-"""Figures and tables of the brief report (`Interim_results/brief/brief_report.typ`).
+"""Figures and tables of the brief report (`reports/Interim_results/brief/brief_report.typ`).
 
     "$MIXEDGWR_PYTHON" scripts/plot_brief_report.py
 
@@ -9,7 +9,7 @@ Reads finished runs only (nothing is fitted here):
 - the fusion scores on the matched sample (`run_gauge_satellite_fusion.jl --matched-products`);
 - the DEM and gauge list of `plot_study_area_map.py`, whose readers it reuses.
 
-Writes `Interim_results/brief/figures/*.png` and `Interim_results/brief/tables/numbers.json`.
+Writes `reports/Interim_results/brief/figures/*.png` and `reports/Interim_results/brief/tables/numbers.json`.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ EVENT_DIR = OUT / "heavy_rain_events_fy4bw3h0_gpmuncal_from202206"
 EVENT_FUSION_DIR = OUT / "heavy_rain_events_fy4bw3h0_gpmuncal_from202206_fusion"
 TEMPORAL_DIR = OUT / "satellite_temporal_evaluation_fy4bw3h0_gpmuncal_from202206_block7d"
 FUSION_DIR = OUT / "gauge_satellite_fusion_fy4bw3h0_fy4bqm_fy4bqmadapt_gpmuncal_matched_block7d"
-REPORT = ROOT / "Interim_results" / "brief"
+REPORT = ROOT / "reports" / "Interim_results" / "brief"
 FIG_DIR = REPORT / "figures"
 TABLE_DIR = REPORT / "tables"
 

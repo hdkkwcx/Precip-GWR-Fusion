@@ -1,7 +1,7 @@
 #!/usr/bin/env julia
 
 # Gauge-only and gauge-satellite fusion fields on the RQ1 heavy-rain events, beside the three raw
-# products, for the brief report (`Interim_results/brief/`).
+# products, for the brief report (`reports/Interim_results/brief/`).
 #
 #   julia --project=. scripts/run_heavy_rain_event_fusion.jl \
 #     --fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --from 2022-06

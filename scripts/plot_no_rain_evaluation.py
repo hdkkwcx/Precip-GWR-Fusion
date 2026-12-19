@@ -2,8 +2,8 @@
 
 Reads the CSVs written by `scripts/run_no_rain_evaluation.jl` (output/no_rain_evaluation/) and
 `scripts/run_no_rain_fusion_evaluation.jl` (its fusion/ subfolder), writes PNG (300 dpi) and PDF figures to
-output/no_rain_evaluation/figures/, then copies the figures into Interim_results/figures/ and writes rounded
-report tables to Interim_results/tables/norain_*.json, so the Typst report compiles from that folder alone:
+output/no_rain_evaluation/figures/, then copies the figures into reports/Interim_results/figures/ and writes rounded
+report tables to reports/Interim_results/tables/norain_*.json, so the Typst report compiles from that folder alone:
 
     "$MIXEDGWR_PYTHON" scripts/plot_no_rain_evaluation.py
 
@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RUN_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "output" / "no_rain_evaluation"
 FUSION_DIR = RUN_DIR / "fusion"
 FIG_DIR = RUN_DIR / "figures"
-REPORT_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "Interim_results"
+REPORT_DIR = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "reports" / "Interim_results"
 
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"

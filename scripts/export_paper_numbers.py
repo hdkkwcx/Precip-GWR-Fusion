@@ -1,8 +1,8 @@
-"""Export the numbers the paper cites into `paper/numbers/*.json`, which `paper/paper_plan.typ` reads.
+"""Export the numbers the paper cites into `reports/paper/numbers/*.json`, which `reports/paper/paper_plan.typ` reads.
 
     python scripts/export_paper_numbers.py
 
-Every `[[table]]` block in `paper/sources.toml` names a source CSV, a row filter, the key columns
+Every `[[table]]` block in `reports/paper/sources.toml` names a source CSV, a row filter, the key columns
 and the cited values, each with a format. Writes one JSON per block: the source path and SHA-256,
 and the matching rows with every value already formatted as the paper prints it. A block's optional
 `[table.stats.<name>]` entries add the numbers worked out from several rows (a range, a median, a
@@ -29,8 +29,8 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT / "paper" / "sources.toml"
-DATA_DIR = ROOT / "paper" / "numbers"
+SOURCES = ROOT / "reports" / "paper" / "sources.toml"
+DATA_DIR = ROOT / "reports" / "paper" / "numbers"
 
 
 def file_sha256(path: Path) -> str:

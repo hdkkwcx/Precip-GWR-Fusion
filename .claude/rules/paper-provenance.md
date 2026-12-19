@@ -1,6 +1,6 @@
 ---
 paths:
-  - "paper/**"
+  - "reports/paper/**"
   - "scripts/make_paper.jl"
   - "scripts/*paper*.py"
   - "scripts/plot_*.py"
@@ -17,10 +17,10 @@ Moved out of `CLAUDE.md`, which keeps a one-line pointer. `/paper-check` is the 
   input file) and
   `finish_provenance!` into `provenance.csv` at the end (`src/util/RunProvenance.jl`). Its plot
   script calls `write_plot_provenance` (`scripts/plot_provenance.py`). A figure copied into
-  `paper/figures/` gets an entry in `paper/sources.toml`, and
+  `reports/paper/figures/` gets an entry in `reports/paper/sources.toml`, and
   `python scripts/check_paper_provenance.py` checks the whole paper. Runs for the paper start from
   a clean tree. The paper never types a result: a cited number gets a `[[table]]` block in
-  `paper/sources.toml`, `python scripts/export_paper_numbers.py` writes it to `paper/numbers/`, and
+  `reports/paper/sources.toml`, `python scripts/export_paper_numbers.py` writes it to `reports/paper/numbers/`, and
   `paper_plan.typ` reads it with `val` / `pct`. A number worked out from several rows (a range, a
   median, a largest gap) is a `[table.stats.<name>]` entry, read with `stat`, so the check covers it;
   the paper computes nothing itself. Every `[[item]]` and `[[table]]` names a `step` in the

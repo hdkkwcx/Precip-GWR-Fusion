@@ -14,8 +14,8 @@ listed separately, below the table, and are not counted.
 
 Details are in `fy4b_quality_handover.md`, under the section named in the last column.
 
-**In the paper:** Draft Table S1 (`paper_plan.typ`, supplementary material) reads `paper/fy4b_tries.csv`,
-the words-only version of this table; its step and table in `paper/sources.toml` are both `fy4b_tries`.
+**In the paper:** Draft Table S1 (`paper_plan.typ`, supplementary material) reads `reports/paper/fy4b_tries.csv`,
+the words-only version of this table; its step and table in `reports/paper/sources.toml` are both `fy4b_tries`.
 When a try is added, add it in both places and re-export with `scripts/export_paper_numbers.py`.
 
 | # | Date | Try | Judged on | Rule fixed first | Verdict | Record |

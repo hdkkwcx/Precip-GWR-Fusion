@@ -2,7 +2,7 @@
 
     python scripts/check_paper_provenance.py
 
-Reads `paper/sources.toml` and, for every entry, checks that:
+Reads `reports/paper/sources.toml` and, for every entry, checks that:
 
 - the source output exists, and the paper's copy of a figure is byte-identical to it;
 - every provenance file it lists records `git_dirty=false` (and `git_dirty_at_end` /
@@ -11,10 +11,10 @@ Reads `paper/sources.toml` and, for every entry, checks that:
   before inputs were hashed gets a note, not a failure: its code is still pinned.
 
 Every `[[table]]` block, the numbers the text cites, is also re-exported in memory
-(`export_paper_numbers.py`) and must equal its tracked `paper/numbers/<name>.json`, so a hand edit,
+(`export_paper_numbers.py`) and must equal its tracked `reports/paper/numbers/<name>.json`, so a hand edit,
 a stale export or a changed source all fail.
 
-It also fails when `paper/figures/` holds a file, or `paper/paper_plan.typ` includes an image, that
+It also fails when `reports/paper/figures/` holds a file, or `reports/paper/paper_plan.typ` includes an image, that
 has no entry, or when an entry names no `step`, or one that is not a `[[step]]` block (the graph
 `scripts/make_paper.jl` rebuilds the paper from). One line per entry, then the commits involved;
 the exit status is nonzero if anything failed. Standard library only.
@@ -88,10 +88,10 @@ def check_item(item: dict, commits: dict[str, set[str]]) -> tuple[list[str], lis
 
 def unlisted(items: list[dict]) -> list[str]:
     listed = {item["paper"] for item in items if "paper" in item}
-    on_disk = {f"paper/figures/{path.name}" for path in (ROOT / "paper" / "figures").glob("*")
+    on_disk = {f"reports/paper/figures/{path.name}" for path in (ROOT / "reports" / "paper" / "figures").glob("*")
                if path.is_file() and not path.name.startswith(".")}
-    included = {f"paper/{name}" for name in
-                re.findall(r'image\("([^"]+)"', (ROOT / "paper" / "paper_plan.typ").read_text(encoding="utf-8"))}
+    included = {f"reports/paper/{name}" for name in
+                re.findall(r'image\("([^"]+)"', (ROOT / "reports" / "paper" / "paper_plan.typ").read_text(encoding="utf-8"))}
     return sorted((on_disk | included) - listed)
 
 
@@ -100,16 +100,16 @@ def check_table(spec: dict, commits: dict[str, set[str]]) -> tuple[list[str], li
     problems, notes = check_item(spec, commits)
     if problems:
         return problems, notes
-    tracked = ROOT / "paper" / "numbers" / f"{spec['name']}.json"
+    tracked = ROOT / "reports" / "paper" / "numbers" / f"{spec['name']}.json"
     if not tracked.is_file():
-        problems.append(f"not exported: paper/numbers/{spec['name']}.json")
+        problems.append(f"not exported: reports/paper/numbers/{spec['name']}.json")
     elif tracked.read_text(encoding="utf-8") != render(export_table(spec)):
-        problems.append(f"paper/numbers/{spec['name']}.json differs from a fresh export of its source")
+        problems.append(f"reports/paper/numbers/{spec['name']}.json differs from a fresh export of its source")
     return problems, notes
 
 
 def main() -> int:
-    sources = tomllib.loads((ROOT / "paper" / "sources.toml").read_text(encoding="utf-8"))
+    sources = tomllib.loads((ROOT / "reports" / "paper" / "sources.toml").read_text(encoding="utf-8"))
     items, tables = sources["item"], sources.get("table", [])
     steps = {step["id"] for step in sources.get("step", [])}
     commits: dict[str, set[str]] = {}
@@ -124,7 +124,7 @@ def main() -> int:
         print(f"{item['label']:<{width}}  {status}" + "".join(f"\n{'':<{width}}  note: {note}" for note in notes))
     for path in unlisted(items):
         failed += 1
-        print(f"{path:<{width}}  FAIL: no entry in paper/sources.toml")
+        print(f"{path:<{width}}  FAIL: no entry in reports/paper/sources.toml")
     print("\nCommits: " + (", ".join(f"{commit} ({len(files)} files)" for commit, files in sorted(commits.items()))
                            or "none recorded"))
     print(f"{failed} of {len(items) + len(tables)} entries failed" if failed else "Every entry traces to committed code.")
