@@ -7,7 +7,8 @@ description: Check, without changing anything, that the paper is consistent and 
 
 Read-only. Run from the repository root and report; never edit, commit or rerun anything here.
 
-If `reports/paper/` does not exist, stop and say so: the user removed it on 2026-12-19, and README.md
+If `reports/paper/sources.toml` does not exist, stop and say so (an empty `reports/paper/` can be left by
+`export_paper_numbers.py`): the user removed the paper on 2026-12-19, and README.md
 ("Reproduce the paper") has the steps to restore it. Do not restore it from this skill.
 
 1. **Provenance.** `"${MIXEDGWR_PYTHON:-python3.13}" scripts/check_paper_provenance.py`
