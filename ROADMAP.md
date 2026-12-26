@@ -7,8 +7,8 @@ from the tree and stay in git history:
 
 ## FY4B: a substantial gain in hourly correlation
 
-**Goal.** Raise FY4B's hourly correlation with the gauges. On the 20,087-hour grid, held-out
-gauges, balanced spatial folds:
+**Goal.** Raise FY4B's hourly correlation with the gauges. On the 20,087-hour grid (the common hours
+of the rebuilt FY4B; the shipped file has 13,471), held-out gauges, balanced spatial folds:
 
 | product | hourly r |
 |---|---|
@@ -138,12 +138,13 @@ MERGED_OLS only. The agreement bands would keep plain FY4B.
 
 ## Later
 
-- **Paper write-up of the FY4B work** (needs `reports/`, removed on 2026-12-19; README.md restores it):
-  - a comparison script with provenance, replacing the scratch `output/archive/fy4b_tries/fy4b_partB_analysis/paired.jl`;
-  - a `[[step]]` plus `[[table]]` blocks in `reports/paper/sources.toml`;
-  - RQ2 on the rebuilt FY4B, which needs a `--fy4b-file` option in
-    `run_satellite_temporal_evaluation.jl`;
-  - a rewrite of the scope note at `reports/paper/paper_plan.typ:174`.
+- **Paper write-up of the FY4B work: done**, before `reports/` was removed on 2026-12-19 (README.md
+  restores it). Nothing here is left to build:
+  - the comparison script with provenance is `scripts/compare_fy4b_quality.jl`;
+  - its step (`fy4b_quality_week`) and table (`fy4b_quality`) are in the saved `sources.toml`;
+  - RQ2 runs on the rebuilt FY4B, with `--fy4b-file` in `scripts/run_satellite_temporal_evaluation.jl`;
+  - the draft's scope note names the rebuilt FY4B as the third product
+    (`git show 529c9c9^:paper/paper_plan.typ`, "Scope").
 - **Data gaps:** the official site has nothing more for 2022 Jan–May, Feb 2024, the daily 14:15 UTC
   file and about 2,400 scattered files (`output/archive/data_checks/fy4b_download_latest/`). Revisit only if a new
   source appears.
