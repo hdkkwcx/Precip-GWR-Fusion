@@ -6,11 +6,13 @@
 
 ## Examples
 
-- Spatial: the `"GWR"` testset in [test/runtests.jl](test/runtests.jl)
+- Spatial: the `"GWR"` testset in [test/test-gwmodel.jl](test/test-gwmodel.jl), which compares against
+  R's `GWmodel` and is the only test that needs R
 
-- SpatioTemporal: [test/test-ST_GWR.jl](test/test-ST_GWR.jl)
+- SpatioTemporal: [test/test-ST_GWR.jl](test/test-ST_GWR.jl), which checks `ST_GWR_fast!` against `ST_GWR`
 
-Both read the Shiyan fixture `data/prcp_st174_shiyan.csv` and compare against R's `GWmodel`.
+Both read the Shiyan fixture `data/prcp_st174_shiyan.csv` and run from
+[test/test-shiyan-fixture.jl](test/test-shiyan-fixture.jl), which skips them when it is absent.
 The original `example/` scripts were removed in commit `3b06d88`; recover one with
 `git show 3b06d88^:example/ex01_spatial.jl`.
 
@@ -48,14 +50,16 @@ julia --project=. scripts/make_paper.jl --run          # on a clean tree: rerun 
 
 `reports/paper/sources.toml` is the record: every figure and cited number names the step that makes it,
 and every step its exact command, its inputs and what it needs. The dry run lists all of them,
-including the data steps (which it never runs) and their inputs. In short:
+including the data steps (which it never runs) and their inputs. In short, with `<fy4b>` for
+`--fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv` (the rebuilt FY4B, the paper's third
+product) and each plot script given the folder of the run it draws:
 
 | Paper | Step chain |
 |---|---|
 | Fig. 1 | `plot_study_area_map.py` (from `data/dem_ShiYan_1km.tif`, see `scripts/download_dem_shiyan.jl`) |
-| Figs. 2-3 | `run_heavy_rain_event_evaluation.jl --gpm-gsmap` → `plot_heavy_rain_events.py` |
-| Fig. 4 | `run_satellite_temporal_evaluation.jl` → `plot_satellite_temporal_evaluation.py` |
-| Figs. 6-7, Table 3 | `run_interpolation_benchmark.jl full …` → `run_claim_reassessment.jl` → `run_gauge_satellite_fusion.jl` → `plot_gauge_satellite_fusion.py --gpm-gsmap` |
+| Figs. 2-3 | `run_heavy_rain_event_evaluation.jl <fy4b> --from 2022-06` → `plot_heavy_rain_events.py` |
+| Fig. 4 | `run_satellite_temporal_evaluation.jl --with-fy4b <fy4b> --from 2022-06 --block-days 7` → `plot_satellite_temporal_evaluation.py` |
+| Figs. 6-7, Table 3 | `run_interpolation_benchmark.jl full … --with-fy4b <fy4b> --fy4b-qm --fy4b-qm-adaptive` → `run_claim_reassessment.jl` → `run_gauge_satellite_fusion.jl` (both given the run folder and `<fy4b> --matched-products --block-days 7`) → `plot_gauge_satellite_fusion.py` |
 
 Figure numbers are still a draft. A figure's number lives in its `reports/paper/figures/` file name and its
 `id` in `sources.toml`, not in the script names. `python scripts/check_paper_provenance.py` checks

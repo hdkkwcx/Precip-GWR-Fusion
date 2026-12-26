@@ -26,8 +26,12 @@ The user deleted `reports/` (the draft paper, the interim reports and two notes)
 restored (README.md, "Reproduce the paper"), `make_paper.jl`, `check_paper_provenance.py`,
 `export_paper_numbers.py`, `trace_fy4b_process.jl`, `plot_fy4b_process.py` and `/paper-check` stop with a
 missing file. That is expected, not a bug: do not restore the folder unless asked. The scripts stay for a
-future paper, and every `reports/` path below means the restored folder. `export_paper_numbers.py` and the
-plot scripts that copy into `reports/Interim_results/` create their folder again when run.
+future paper, and every `reports/` path below means the restored folder.
+
+Two kinds of script recreate part of the folder when run, which does not mean the paper is back. The plot
+scripts that copy into `reports/Interim_results/` create it and write there. `export_paper_numbers.py`
+creates an empty `reports/paper/numbers/` and then stops, because `reports/paper/sources.toml` is missing.
+So check for `sources.toml`, not for the folder, to tell whether the paper is restored.
 
 ## Commands
 

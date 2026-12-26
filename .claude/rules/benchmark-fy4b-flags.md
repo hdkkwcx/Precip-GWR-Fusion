@@ -66,13 +66,15 @@ and `scripts/plot_fy4b_methods.py` the page of formulas, each checked by
   agreement bands a FY4B kept only where GPM or GSMaP also calls the cell wet, and 0 where FY4B is
   wet alone (`SatelliteFusion.confirmed_by_others`). It reads no gauge and fits nothing, so only
   `MERGED_*` and the agreement blends move. `scripts/archive/compare_fy4b_fusion_same_hours.jl --confirmed`
-  judges it against the paper run by the last FY4B try's stricter rule.
+  judges it against the paper run by try 15's stricter rule (5% shared over 15 tries; try 16, the
+  two-stage series, came later).
 - By default the CLI scores uncalibrated IMERG (`GPM_uncal`, output suffix `_gpmuncal`).
   `--gpm-cal` scores calibrated `GPM` instead. `benchmark_config`'s `gpm_uncal` keyword defaults
   to `true` as well; the verify scripts pass `gpm_uncal=false` to reproduce the calibrated baselines.
 - By default the CLI also leaves FY4B out (output suffix `_nofy4b`, before `_gpmuncal`). That
-  removes it from the merges and the agreement-envelope bands, and widens the common grid from
-  FY4B's 13,471 hours to all 26,304 hours of 2022–2024. `--with-fy4b` restores it.
+  removes it from the merges and the agreement-envelope bands, and widens the common grid to all
+  26,304 hours of 2022–2024. `--with-fy4b` restores it, on 13,471 common hours with the shipped FY4B
+  file, or 20,087 with the rebuilt series the paper uses (`--fy4b-file`).
   `benchmark_config`'s `fy4b` keyword defaults to `false` as well; the verify scripts pass `fy4b=true`.
 - The paper's main comparison has three products on one matched sample: its `benchmark` step runs
   `--with-fy4b --fy4b-file output/fy4b_rebuild_2022_2024/fy4b_w3_h0.csv --fy4b-qm --fy4b-qm-adaptive`
