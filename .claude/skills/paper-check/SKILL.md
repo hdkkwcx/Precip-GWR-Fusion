@@ -24,8 +24,9 @@ If `reports/paper/sources.toml` does not exist, stop and say so (an empty `repor
    Never pass `--run` yourself: it reruns analyses (the benchmark alone takes about 2 h) and
    needs the user's go-ahead.
 
-3. **Compile.** `typst compile reports/paper/paper_plan.typ` must finish with no warning or error.
-   To read the text, `pdftotext reports/paper/paper_plan.pdf -`.
+3. **Compile.** `typst compile reports/paper/paper_plan.typ "${TMPDIR:-/tmp}/paper_plan.pdf"` must finish
+   with no warning or error. Keep the output path: without it, typst writes the PDF into `reports/paper/`.
+   To read the text, `pdftotext "${TMPDIR:-/tmp}/paper_plan.pdf" -`.
 
 Report a short table: provenance (OK or the failures), steps (counts by status and any non-OK
 step), compile (clean or the messages). If everything passes, say so in one line.
